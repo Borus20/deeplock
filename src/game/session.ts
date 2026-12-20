@@ -118,7 +118,7 @@ export class Shift {
   count = 0;
 
   constructor(readonly run: Run, readonly cfg: ShiftConfig) {
-    const size = Math.round(cfg.seconds / 7.5) + 4;
+    const size = Math.round(cfg.seconds / 5) + 5;
     this.gen = { manifest: makeManifest(size, run.rng), used: new Set(), log: [], returning: 0, nextId: 1 };
   }
 

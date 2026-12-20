@@ -173,6 +173,7 @@ export const en = {
   st_combo: 'Best combo',
   st_purged: 'Purged',
   clean: 'Clean shift! One hull seal repaired.',
+  clean_full: 'Clean shift! Not a single mistake.',
   shop: 'Supply locker',
   shop_sub: 'Spend credits on the next shift. Your score keeps everything you earned.',
   wallet: 'To spend',

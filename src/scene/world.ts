@@ -75,6 +75,8 @@ const CAM = {
   inspect: { p: new THREE.Vector3(0, 1.66, 5.5), l: new THREE.Vector3(0, 1.4, 0) },
   face: { p: new THREE.Vector3(0.05, 1.78, 4.35), l: new THREE.Vector3(0, 1.66, 0) },
   menu: { p: new THREE.Vector3(0.4, 1.85, 5.3), l: new THREE.Vector3(-1.15, 1.35, 0) },
+  menuRtl: { p: new THREE.Vector3(-0.4, 1.85, 5.3), l: new THREE.Vector3(1.15, 1.35, 0) },
+  menuTall: { p: new THREE.Vector3(0, 1.55, 6.4), l: new THREE.Vector3(0, 0.75, 0) },
 };
 type CamKey = keyof typeof CAM;
 
@@ -700,7 +702,9 @@ export class World {
     this.trackPerformance(dt);
 
     // Camera: smooth glide towards the preset, with a slow breathing sway and shake.
-    const target = CAM[this.camKey];
+    let key = this.camKey;
+    if (key === 'menu') key = this.camera.aspect < 0.9 ? 'menuTall' : document.documentElement.dir === 'rtl' ? 'menuRtl' : 'menu';
+    const target = CAM[key];
     const k = 1 - Math.exp(-dt * 2.6);
     this.camPos.lerp(target.p, k);
     this.camLook.lerp(target.l, k);
@@ -771,8 +775,8 @@ export class World {
     this.hemi.intensity += ((this.blackout ? 0.1 : 0.45) * (alarmOn ? 0.6 : 1) - this.hemi.intensity) * Math.min(1, dt * 6);
     this.hemi.color.setHex(alarmOn ? 0x8a1a1a : 0x3d8fb0);
     for (const r of this.rims) r.intensity += ((this.blackout ? 0.6 : r === this.rims[2] ? 1.6 : 4) - r.intensity) * Math.min(1, dt * 6);
-    this.lampLight.intensity += ((this.lamp ? 60 : 0) - this.lampLight.intensity) * Math.min(1, dt * 14);
-    (this.lampCone.material as THREE.ShaderMaterial).uniforms.uStrength.value = (this.lampLight.intensity / 60) * 0.18;
+    this.lampLight.intensity += ((this.lamp ? 24 : 0) - this.lampLight.intensity) * Math.min(1, dt * 14);
+    (this.lampCone.material as THREE.ShaderMaterial).uniforms.uStrength.value = (this.lampLight.intensity / 24) * 0.14;
 
     // Water.
     const purgeCurrent = alarmOn ? -2.2 : 0;

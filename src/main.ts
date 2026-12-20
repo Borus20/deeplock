@@ -742,7 +742,7 @@ function showShop(repaired: boolean, clean: boolean): void {
         ${stat('st_combo', `×${comboMul(st.bestCombo)}`)}
         <div class="stat wide"><span>${L('st_earned')}</span><b id="earned" class="mono">0</b></div>
       </div>
-      ${clean ? `<div class="clean">✨ ${repaired ? L('clean') : '✓'}</div>` : ''}
+      ${clean ? `<div class="clean">✨ ${repaired ? L('clean') : L('clean_full')}</div>` : ''}
       <div class="shop-h"><h3>${L('shop')}</h3><div class="wallet"><span>${L('wallet')}</span><b id="wallet" class="mono"></b></div></div>
       <p class="muted small">${L('shop_sub')}</p>
       <div class="items" id="items"></div>
@@ -1029,13 +1029,22 @@ function frame(now: number): void {
     const p = world.headScreen();
     if (!p || now > bubbleUntil) sp.hidden = true;
     else {
-      sp.style.left = `${p.x}px`;
+      sp.style.left = `${Math.max(150, Math.min(innerWidth - 150, p.x))}px`;
       sp.style.top = `${p.y}px`;
     }
   }
   drawEcg(now);
   world.render();
   requestAnimationFrame(frame);
+}
+
+if (DEV) {
+  (window as unknown as { __dl: unknown }).__dl = {
+    get run() { return run; },
+    get shift() { return shift; },
+    get state() { return state; },
+    decide: (a: 'admit' | 'deny' | 'purge') => decide(a),
+  };
 }
 
 labelHud();

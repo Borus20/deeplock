@@ -3,7 +3,7 @@ import type { Look } from '../game/visitor';
 
 /** Palettes for the procedural diving suits. */
 const SUITS = [0xff7a2f, 0xf2c230, 0x1fb5a8, 0xd9363e, 0xe8edf2, 0x2b4c9b, 0x6f7f3a, 0xc2448f];
-const TRIMS = [0x20252c, 0xe8e8e8, 0x3a3f47, 0x0f6b74, 0x7a2d16];
+const TRIMS = [0x20252c, 0xaab4bc, 0x3a3f47, 0x0f6b74, 0x7a2d16];
 const SKINS = [0xf3d2b8, 0xe2b08c, 0xc68e63, 0x9c6741, 0x6e4528, 0x4a2e1c];
 const HAIRS = [0x1b1410, 0x3b2314, 0x7a4a24, 0xc89b54, 0xb8461f, 0x8a8f96, 0xe9e2d0];
 
@@ -14,13 +14,16 @@ const G = {
   torso: new THREE.CapsuleGeometry(0.28, 0.42, 6, 16),
   pelvis: new THREE.CapsuleGeometry(0.22, 0.12, 4, 12),
   limb: new THREE.CapsuleGeometry(0.085, 0.36, 4, 10),
-  thigh: new THREE.CapsuleGeometry(0.11, 0.34, 4, 10),
-  glove: new THREE.SphereGeometry(0.1, 12, 10),
-  boot: new THREE.BoxGeometry(0.2, 0.14, 0.32, 2, 1, 2),
+  thigh: new THREE.CapsuleGeometry(0.118, 0.44, 4, 12),
+  pad: new THREE.SphereGeometry(1, 14, 10),
+  plate: new THREE.BoxGeometry(0.42, 0.3, 0.08, 1, 1, 1),
+  pack: new THREE.BoxGeometry(0.4, 0.5, 0.14),
+  glove: new THREE.SphereGeometry(0.11, 12, 10),
+  boot: new THREE.CapsuleGeometry(0.1, 0.16, 4, 10),
   head: new THREE.SphereGeometry(0.155, 24, 18),
   eye: new THREE.SphereGeometry(0.024, 10, 8),
   helmet: new THREE.SphereGeometry(0.29, 32, 24),
-  shellBack: new THREE.SphereGeometry(0.3, 32, 24, Math.PI * 0.5, Math.PI, 0, Math.PI),
+  shellBack: new THREE.SphereGeometry(0.3, 32, 24, Math.PI, Math.PI, 0, Math.PI),
   collar: new THREE.TorusGeometry(0.22, 0.05, 12, 32),
   cageRing: new THREE.TorusGeometry(0.295, 0.012, 6, 40),
   tank: new THREE.CapsuleGeometry(0.1, 0.42, 4, 14),
@@ -108,27 +111,38 @@ export class Diver {
     // Torso and hips.
     const torso = mesh(G.torso, suit, heatBody, this.body);
     torso.position.y = 1.18;
-    torso.scale.set(1, 1, 0.85);
-    mesh(G.pelvis, trim, heatBody * 0.9, this.body).position.y = 0.86;
+    torso.scale.set(1.18, 1, 0.92);
+    const pelvis = mesh(G.pelvis, suit, heatBody * 0.9, this.body);
+    pelvis.position.y = 0.86;
+    pelvis.scale.set(1.15, 1, 1);
+    const plate = mesh(G.plate, trim, heatBody * 0.6, this.body);
+    plate.position.set(0, 1.3, 0.22);
+    plate.rotation.x = -0.12;
+    const pack = mesh(G.pack, trim, heatBody * 0.4, this.body);
+    pack.position.set(0, 1.22, -0.24);
     const belt = mesh(G.belt, trim, heatBody * 0.6, this.body);
     belt.position.y = 0.92;
     belt.rotation.x = Math.PI / 2;
     belt.scale.set(1, 0.85, 1);
     const chest = mesh(G.chestLight, new THREE.MeshBasicMaterial({ color: L.golden ? 0xfff0a0 : 0x5cf2ff }), 0.5, this.body, false);
-    chest.position.set(0.1, 1.3, 0.24);
+    chest.position.set(0.09, 1.33, 0.275);
+    chest.rotation.x = -0.12;
 
     // Tanks on the back.
     const tankMat = L.golden ? brassMat : steelMat;
     const tanks = L.tank === 1 ? [-0.11, 0.11] : [0];
     for (const x of tanks) {
       const tk = mesh(G.tank, tankMat, cold ? 0.08 : 0.3, this.body);
-      tk.position.set(x, 1.2, -0.3);
+      tk.position.set(x, 1.2, -0.36);
     }
 
     // Arms: pivot at the shoulder.
     for (const [arm, side] of [[this.armL, -1], [this.armR, 1]] as const) {
-      arm.position.set(side * 0.36, 1.45, 0);
+      arm.position.set(side * 0.4, 1.47, 0);
       this.body.add(arm);
+      const pad = mesh(G.pad, trim, heatBody * 0.7, arm);
+      pad.scale.setScalar(0.135);
+      pad.position.y = 0.0;
       const upper = mesh(G.limb, suit, heatBody, arm);
       upper.position.y = -0.22;
       const glove = mesh(G.glove, trim, heatBody * 0.8, arm);
@@ -137,12 +151,17 @@ export class Diver {
     }
     // Legs: pivot at the hip.
     for (const [leg, side] of [[this.legL, -1], [this.legR, 1]] as const) {
-      leg.position.set(side * 0.13, 0.82, 0);
+      leg.position.set(side * 0.14, 0.84, 0);
       this.body.add(leg);
       const thigh = mesh(G.thigh, suit, heatBody, leg);
-      thigh.position.y = -0.32;
+      thigh.position.y = -0.36;
+      const knee = mesh(G.pad, trim, heatBody * 0.6, leg);
+      knee.scale.set(0.08, 0.08, 0.06);
+      knee.position.set(0, -0.42, 0.1);
       const boot = mesh(G.boot, darkMat, cold ? 0.05 : 0.35, leg);
-      boot.position.set(0, -0.73, 0.05);
+      boot.rotation.x = Math.PI / 2;
+      boot.scale.set(1.05, 1, 0.85);
+      boot.position.set(0, -0.73, 0.06);
     }
 
     // Head inside the helmet.
@@ -179,8 +198,7 @@ export class Diver {
     collar.position.y = -0.24;
     collar.rotation.x = Math.PI / 2;
     if (L.helmet === 2) {
-      const shell = mesh(G.shellBack, suit, heatBody * 0.7, helmet);
-      shell.rotation.y = Math.PI;
+      mesh(G.shellBack, suit, heatBody * 0.7, helmet);
     }
     const glass = mesh(G.helmet, glassMat, cold ? 0.1 : 0.55, helmet, false);
     glass.renderOrder = 2;

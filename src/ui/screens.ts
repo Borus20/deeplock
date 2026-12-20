@@ -93,7 +93,7 @@ export function openBoard(): void {
     const rows: Entry[] | null = await fetchTop(period, c);
     if (!list.isConnected) return;
     if (!rows) {
-      const local = save.runs.map((r) => ({ name: r.name, score: r.score, shift: r.shift, mine: true }));
+      const local = save.runs.filter((r) => r.score > 0).map((r) => ({ name: r.name, score: r.score, shift: r.shift, mine: true }));
       list.innerHTML = `<p class="muted small">${L('lb_offline')}</p>${table(local)}`;
       return;
     }

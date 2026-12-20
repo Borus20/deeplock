@@ -320,7 +320,7 @@ export function causticsMaterial(): THREE.ShaderMaterial {
       void main() {
         float c = caustic(vW.xz * 1.6, uTime * 0.5);
         float fade = smoothstep(4.8, 1.0, length(vW.xz));
-        gl_FragColor = vec4(uColor * c * 0.55 * uStrength * fade, 1.0);
+        gl_FragColor = vec4(uColor * c * 0.28 * uStrength * fade, 1.0);
       }`,
     transparent: true,
     depthWrite: false,

@@ -55,6 +55,7 @@ export function setLang(code: string): void {
   current = LANGS.find((l) => l.code === code) ?? LANGS[0];
   document.documentElement.lang = current.code;
   document.documentElement.classList.toggle('rtl', Boolean(current.rtl));
+  document.documentElement.dir = current.rtl ? 'rtl' : 'ltr';
 }
 
 export function lang(): Lang {

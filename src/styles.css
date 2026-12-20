@@ -89,7 +89,7 @@ kbd {
 .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
 /* ---------------------------------------------------------------- title */
-.screen { position: fixed; inset: 0; display: grid; pointer-events: none; }
+#ui > .screen { position: fixed; inset: 0; display: grid; pointer-events: none; }
 .screen > * { pointer-events: auto; }
 .title {
   align-self: center; justify-self: start; margin-inline-start: clamp(20px, 7vw, 120px); max-width: 560px;
@@ -124,7 +124,7 @@ html.rtl .title::before { background: linear-gradient(270deg, rgba(1, 10, 16, 0.
 .unofficial { color: var(--warn); font-weight: 700; }
 
 /* ---------------------------------------------------------------- HUD */
-.hud { position: fixed; inset: 0; pointer-events: none; }
+#ui > .hud, .hud { position: fixed; inset: 0; pointer-events: none; }
 .hud > * { pointer-events: auto; }
 .topbar { position: absolute; top: var(--top); inset-inline: 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none; }
 .topbar > * { pointer-events: auto; }

@@ -24,60 +24,67 @@ interface Track {
   leadLevel: number;
   bassLevel: number;
   cutoff: number;
+  /** Bass note length in sixteenths. */
+  bassLen: number;
+  padWave: OscillatorType;
 }
 
-/** Title: "Abyssal Drift", F minor, dreamy synthwave. */
+/** Title: "Abyssal Drift", F minor, slow and calm ambient: soft pads, a long low bass and a sparse bell. */
 const MENU: Track = {
-  bpm: 86,
+  bpm: 64,
   chords: [
     [53, 56, 60, 63], [49, 53, 56, 60], [56, 60, 63, 67], [51, 55, 58, 62],
     [53, 56, 60, 65], [49, 53, 56, 61], [48, 51, 55, 58], [48, 52, 55, 58],
   ],
   bass: [41, 37, 44, 39, 41, 37, 36, 36],
-  bassRhythm: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0],
+  bassRhythm: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   lead: [
-    72, _, _, 75, _, 77, _, _,   75, _, 72, _, _, _, _, _,
-    73, _, _, 72, _, 68, _, _,   65, _, _, _, 68, _, _, _,
-    75, _, _, 79, _, 80, _, 79,  77, _, 75, _, _, _, _, _,
-    74, _, _, 75, _, 77, _, _,   79, _, _, _, _, _, _, _,
-    77, _, _, 80, _, 84, _, _,   82, _, 80, _, 77, _, _, _,
-    80, _, _, 77, _, 73, _, _,   72, _, _, _, 73, _, _, _,
-    75, _, _, 72, _, 70, _, _,   67, _, _, _, 70, _, 72, _,
-    76, _, _, _, 79, _, _, _,    _, _, _, _, _, _, _, _,
+    72, _, _, _, 75, _, _, _,    _, _, _, _, _, _, _, _,
+    73, _, _, _, 68, _, _, _,    _, _, _, _, _, _, _, _,
+    75, _, _, _, 79, _, 77, _,   _, _, _, _, _, _, _, _,
+    74, _, _, _, _, _, _, _,     _, _, _, _, _, _, _, _,
+    77, _, _, _, 80, _, _, _,    _, _, _, _, _, _, _, _,
+    80, _, _, _, 77, _, 73, _,   _, _, _, _, _, _, _, _,
+    75, _, _, _, 70, _, _, _,    _, _, _, _, _, _, _, _,
+    72, _, _, _, _, _, _, _,     _, _, _, _, _, _, _, _,
   ],
-  arp: [0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 3, 1, 2, 0, 2],
-  kick: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0],
-  hat: [0, 0, 0.4, 0, 0, 0, 0.6, 0, 0, 0, 0.4, 0, 0, 0, 0.7, 0.3],
-  padLevel: 0.11,
-  arpLevel: 0.05,
-  leadLevel: 0.07,
-  bassLevel: 0.16,
-  cutoff: 1500,
+  arp: [0, -1, -1, -1, 2, -1, -1, -1, 1, -1, -1, -1, 3, -1, -1, -1],
+  kick: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  hat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  padLevel: 0.1,
+  arpLevel: 0.018,
+  leadLevel: 0.035,
+  bassLevel: 0.07,
+  cutoff: 900,
+  bassLen: 15,
+  padWave: 'triangle',
 };
 
-/** During a shift: "Pressure", D minor, a slow pulse that stays out of the way of reading. */
+/** During a shift: "Pressure", D minor, a quiet slow background drone that stays out of the way of reading. */
 const SHIFT: Track = {
-  bpm: 100,
+  bpm: 70,
   chords: [
     [50, 53, 57, 60], [51, 55, 58, 62], [50, 53, 57, 60], [48, 52, 55, 58],
     [46, 50, 53, 57], [51, 55, 58, 62], [45, 49, 52, 57], [45, 49, 52, 55],
   ],
   bass: [38, 39, 38, 36, 34, 39, 33, 33],
-  bassRhythm: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+  bassRhythm: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
   lead: [
-    74, _, _, _, _, _, 72, _,    74, _, _, _, _, _, _, _,
-    75, _, _, _, 74, _, 70, _,   _, _, _, _, _, _, _, _,
-    77, _, _, _, _, _, 76, _,    74, _, _, _, _, _, _, _,
-    72, _, _, _, 70, _, 69, _,   _, _, _, _, _, _, _, _,
+    74, _, _, _, _, _, _, _,     _, _, _, _, _, _, _, _,
+    _, _, _, _, _, _, _, _,      _, _, _, _, _, _, _, _,
+    77, _, _, _, _, _, 76, _,    _, _, _, _, _, _, _, _,
+    _, _, _, _, _, _, _, _,      _, _, _, _, _, _, _, _,
   ],
-  arp: [0, -1, 2, -1, 1, -1, 3, -1, 0, -1, 2, -1, 1, 3, 2, -1],
-  kick: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-  hat: [0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0.2],
-  padLevel: 0.075,
-  arpLevel: 0.035,
-  leadLevel: 0.04,
-  bassLevel: 0.15,
-  cutoff: 900,
+  arp: [0, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1],
+  kick: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  hat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  padLevel: 0.06,
+  arpLevel: 0.012,
+  leadLevel: 0.02,
+  bassLevel: 0.06,
+  cutoff: 650,
+  bassLen: 7,
+  padWave: 'triangle',
 };
 
 const mtof = (m: number): number => 440 * Math.pow(2, (m - 69) / 12);
@@ -102,6 +109,8 @@ class Sound {
   intensity = 0; // 0..1, the shift music gets busier towards dawn
   soundOn = true;
   musicOn = true;
+  /** Music sits under the game as background. */
+  private readonly musicLevel = 0.55;
 
   /** Must be called from a user gesture (browsers block audio before that). */
   unlock(): void {
@@ -117,7 +126,7 @@ class Sound {
       comp.ratio.value = 4;
       this.master.connect(comp).connect(ctx.destination);
       this.sfxBus = this.gain(1, this.master);
-      this.musicBus = this.gain(this.musicOn ? 0.9 : 0, this.master);
+      this.musicBus = this.gain(this.musicOn ? this.musicLevel : 0, this.master);
       this.ambBus = this.gain(0.9, this.master);
       this.reverb = ctx.createConvolver();
       this.reverb.buffer = this.impulse(3.2);
@@ -150,7 +159,7 @@ class Sound {
 
   setMusic(on: boolean): void {
     this.musicOn = on;
-    if (this.ctx) this.musicBus.gain.setTargetAtTime(on ? 0.9 : 0, this.ctx.currentTime, 0.2);
+    if (this.ctx) this.musicBus.gain.setTargetAtTime(on ? this.musicLevel : 0, this.ctx.currentTime, 0.2);
   }
 
   /** Duck the music under a big moment (scare, purge). */
@@ -158,8 +167,8 @@ class Sound {
     if (!this.ctx || !this.musicOn) return;
     const t = this.ctx.currentTime;
     this.musicBus.gain.cancelScheduledValues(t);
-    this.musicBus.gain.setTargetAtTime(0.15, t, 0.03);
-    this.musicBus.gain.setTargetAtTime(0.9, t + seconds, 0.6);
+    this.musicBus.gain.setTargetAtTime(0.08, t, 0.03);
+    this.musicBus.gain.setTargetAtTime(this.musicLevel, t + seconds, 0.6);
   }
 
   private gain(v: number, to: AudioNode): GainNode {
@@ -207,8 +216,8 @@ class Sound {
     const s = step % 16;
     const chord = tr.chords[bar];
     const busy = tr === SHIFT ? this.intensity : 1;
-    if (s === 0) this.pad(chord, t, sx * 16, tr.padLevel, tr.cutoff);
-    if (tr.bassRhythm[s]) this.bass(tr.bass[bar], t, sx * 1.8, tr.bassLevel, tr.cutoff);
+    if (s === 0) this.pad(chord, t, sx * 16, tr.padLevel, tr.cutoff, tr.padWave);
+    if (tr.bassRhythm[s]) this.bass(tr.bass[bar], t, sx * tr.bassLen, tr.bassLevel, tr.cutoff);
     const a = tr.arp[s];
     if (a >= 0 && (tr === MENU || busy > 0.25 || s % 4 === 0)) this.pluck(chord[a % chord.length] + 12, t, sx * 1.5, tr.arpLevel);
     if (s % 2 === 0) {
@@ -219,10 +228,9 @@ class Sound {
     if (tr.kick[s]) this.kick(t, tr === SHIFT ? 0.22 : 0.3);
     const hv = tr.hat[s];
     if (hv && (tr === MENU || busy > 0.45)) this.hat(t, hv * 0.05);
-    if (tr === SHIFT && busy > 0.7 && s % 2 === 1) this.hat(t, 0.015);
   }
 
-  private pad(notes: number[], t: number, dur: number, level: number, cutoff: number): void {
+  private pad(notes: number[], t: number, dur: number, level: number, cutoff: number, wave: OscillatorType): void {
     const ctx = this.ctx!;
     const f = ctx.createBiquadFilter();
     f.type = 'lowpass';
@@ -240,7 +248,7 @@ class Sound {
     for (const n of notes) {
       for (const det of [-8, 7]) {
         const o = ctx.createOscillator();
-        o.type = 'sawtooth';
+        o.type = wave;
         o.frequency.value = mtof(n);
         o.detune.value = det;
         const og = ctx.createGain();
@@ -262,11 +270,12 @@ class Sound {
     sub.frequency.value = mtof(n - 12);
     const f = ctx.createBiquadFilter();
     f.type = 'lowpass';
-    f.Q.value = 6;
+    f.Q.value = 0.7;
     f.frequency.setValueAtTime(cutoff * 0.6, t);
     f.frequency.exponentialRampToValueAtTime(120, t + dur);
     const g = ctx.createGain();
-    g.gain.setValueAtTime(level, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(level, t + Math.min(0.4, dur / 3));
     g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
     o.connect(f);
     const sg = ctx.createGain();
@@ -305,7 +314,7 @@ class Sound {
     const mod = ctx.createOscillator();
     mod.frequency.value = mtof(n) * 3.5;
     const mg = ctx.createGain();
-    mg.gain.setValueAtTime(mtof(n) * 1.2, t);
+    mg.gain.setValueAtTime(mtof(n) * 0.5, t);
     mg.gain.exponentialRampToValueAtTime(1, t + dur);
     mod.connect(mg).connect(car.frequency);
     const g = ctx.createGain();

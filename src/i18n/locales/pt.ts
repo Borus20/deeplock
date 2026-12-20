@@ -134,7 +134,7 @@ export const pt: Dict = {
   m_9: 'Instalamos uma câmera térmica. Eles são frios como a água.',
   m_10: 'O monitor de pulso está ligado. O coração deles mal bate. Abaixo de 40 não é coração.',
   m_endless: 'É tudo o que eu sei. Daqui pra frente é você, a eclusa e o escuro. Atenção.',
-  chief: '— Chefe Vos',
+  chief: '— Vos, chefe da estação',
 
   new_rule: 'Nova regra',
   new_tell: 'Novo sinal de Abissal',
@@ -165,6 +165,7 @@ export const pt: Dict = {
   combo_x: 'Combo ×{x}',
   fast: 'Rápido!',
   golden_here: 'Um mensageiro das pérolas! Admita certo e ganhe uma gorjeta gorda.',
+  gold_badge: '⭐ Mensageiro pérola: deixe entrar certo, gorjeta ×{x}',
 
   shift_done: 'Turno {n} concluído',
   st_processed: 'Mergulhadores',

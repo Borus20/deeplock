@@ -5,7 +5,7 @@ import { Run, Shift, comboMul, dailyNumber, type Outcome } from './game/session'
 import {
   ENDLESS_FROM, ITEM_ICON, ITEM_NAME, MAX_SEALS, MUTATOR_ICON, MUTATOR_TEXT, RULE_HINT, RULE_ICON, RULE_TEXT, SHOP,
   TELL_HINT, TELL_ICON, TELL_TEXT, UNLOCKS, DECO_DIV, PULSE_MIN, shopPrice, type Tell,
-  FIRST, LAST,
+  FIRST, LAST, GOLDEN_TIP,
 } from './game/data';
 import { randomLook, type Action, type Visitor } from './game/visitor';
 import { Rng, hashString } from './game/rng';
@@ -206,6 +206,7 @@ function renderTag(v: Visitor | null): void {
     <div class="tag-h"><span class="logo">◈ MARROW</span><span>${L('tag')}</span><span class="tag-id mono">#${String(v.id).padStart(3, '0')}</span></div>
     <div class="tag-name">${esc(v.name)}</div>
     <div class="tag-role">${L(('role_' + v.role) as Key)}</div>
+    ${v.golden ? `<div class="tag-gold">${L('gold_badge', { x: GOLDEN_TIP })}</div>` : ''}
     <dl class="fields">
       <div class="${sub ? '' : 'dim'}"><dt>${L('f_sub')}</dt><dd class="mono">${esc(v.sub)}</dd></div>
       <div class="${deco ? '' : 'dim'}"><dt>${L('f_depth')}</dt><dd class="mono">${L('unit_m', { n: v.depth })}</dd></div>
@@ -275,6 +276,11 @@ function setupToolsFor(sh: Shift): void {
   world.setThermal(false);
   $('#t-lamp').classList.remove('on');
   $('#t-thermal').classList.remove('on');
+}
+
+/** A new tool or card glows until the player first uses it: after that they know it. */
+function learned(sel: string): void {
+  $(sel).classList.remove('new');
 }
 
 function setActionsEnabled(on: boolean): void {
@@ -510,19 +516,24 @@ function onArrive(v: Visitor): void {
     sfx.golden();
     floatText(t('golden_here'), innerWidth / 2, innerHeight * 0.3, 'gold');
   }
-  const sp = $('#speech');
-  sp.textContent = t(v.line);
-  sp.hidden = false;
-  sp.classList.remove('pop');
-  void sp.offsetWidth;
-  sp.classList.add('pop');
-  bubbleUntil = performance.now() + 3800;
+  $('#speech').hidden = true;
   world.setCamera('inspect');
   if (document.body.dataset.m !== 'tag' && matchMedia('(max-width: 820px) and (orientation: portrait)').matches && c.shift > 1) setMobileTab('tag');
 }
 
 function onReady(): void {
   readyAt = performance.now();
+  // The diver speaks once he stands on the pad, so the bubble never drifts over the side panels.
+  const v = shift?.visitor;
+  if (v) {
+    const sp = $('#speech');
+    sp.textContent = t(v.line);
+    sp.hidden = false;
+    sp.classList.remove('pop');
+    void sp.offsetWidth;
+    sp.classList.add('pop');
+    bubbleUntil = performance.now() + 3800;
+  }
   setActionsEnabled(true);
   if (shift?.cfg.boosts.buoy && shift.cfg.tells.includes('sonar')) doSonar(true);
 }
@@ -549,12 +560,16 @@ function doSonar(auto = false, ev?: Event): void {
     }, 600 + i * 500);
   }
   setTimeout(() => (pinging = false), 700 + echoes * 500);
-  if (!auto) sfx.click();
+  if (!auto) {
+    sfx.click();
+    learned('#t-sonar');
+  }
 }
 
 function toggleLamp(ev?: Event): void {
   if (state !== 'play' || paused || $('#t-lamp').hidden) return;
   if (ev && !ev.isTrusted) stats.untrusted++;
+  learned('#t-lamp');
   world.setLamp(!world.lamp);
   $('#t-lamp').classList.toggle('on', world.lamp);
   sfx.lamp(world.lamp);
@@ -564,6 +579,7 @@ function toggleLamp(ev?: Event): void {
 function toggleThermal(ev?: Event): void {
   if (state !== 'play' || paused || $('#t-thermal').hidden) return;
   if (ev && !ev.isTrusted) stats.untrusted++;
+  learned('#t-thermal');
   world.setThermal(!world.thermal);
   $('#t-thermal').classList.toggle('on', world.thermal);
   sfx.thermal(world.thermal);
@@ -577,6 +593,10 @@ function decide(action: Exclude<Action, 'timeout'>, ev?: Event): void {
   if (stats.rt.length > 400) stats.rt.shift();
   const v = shift.visitor!;
   const before = run.comboMul;
+  if (action === 'purge') learned('#a-purge');
+  // Cargo and pulse cards are read, not pressed: one decision with them on screen is enough.
+  learned('#cargo');
+  learned('#pulse');
   const out = run.resolve(shift, action);
   afterDecision(v, action, out, before);
 }
@@ -1043,6 +1063,7 @@ if (DEV) {
   (window as unknown as { __dl: unknown }).__dl = {
     get run() { return run; },
     get shift() { return shift; },
+    get world() { return world; },
     get state() { return state; },
     decide: (a: 'admit' | 'deny' | 'purge') => decide(a),
   };

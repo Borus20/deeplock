@@ -134,7 +134,7 @@ export const it: Dict = {
   m_9: 'Abbiamo installato una termocamera. Sono freddi come l’acqua.',
   m_10: 'Il monitor del battito è attivo. Il loro cuore batte appena. Sotto 40 non è un cuore.',
   m_endless: 'È tutto quello che so. Da qui in poi ci siete tu, la camera e il buio. Resta all’erta.',
-  chief: '— Capo Vos',
+  chief: '— Vos, capo della stazione',
 
   new_rule: 'Nuova regola',
   new_tell: 'Nuovo segno degli Abissali',
@@ -165,6 +165,7 @@ export const it: Dict = {
   combo_x: 'Combo ×{x}',
   fast: 'Veloce!',
   golden_here: 'Un corriere delle perle! Ammettilo bene per una mancia enorme.',
+  gold_badge: '⭐ Corriere perla: fallo entrare bene, mancia ×{x}',
 
   shift_done: 'Turno {n} completato',
   st_processed: 'Sub',

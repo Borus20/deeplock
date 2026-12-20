@@ -134,7 +134,7 @@ export const zh: Dict = {
   m_9: '我们装了热成像。它们和海水一样冷。',
   m_10: '脉搏监视器上线了。它们的心几乎不跳。低于 40 就不是心跳。',
   m_endless: '我知道的就这些。接下来只有你、气闸和黑暗。保持警惕。',
-  chief: '—— 沃斯主管',
+  chief: '—— 沃斯，基地主管',
 
   new_rule: '新规则',
   new_tell: '新的仿生体特征',
@@ -165,6 +165,7 @@ export const zh: Dict = {
   combo_x: '连击 ×{x}',
   fast: '迅速！',
   golden_here: '珍珠信使来了！正确放行可得丰厚小费。',
+  gold_badge: '⭐ 珍珠信使：正确放行，小费×{x}',
 
   shift_done: '第 {n} 班完成',
   st_processed: '潜水员',

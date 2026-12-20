@@ -74,8 +74,8 @@ export class Diver {
   private turnTo = 0;
   private walkPhase = Math.random() * 10;
   private t = Math.random() * 10;
-  private spin = new THREE.Vector3();
-  private vel = new THREE.Vector3();
+  private flushT = 0;
+  private flushFrom = new THREE.Vector3();
   private onArrive: (() => void) | null = null;
   state: DiverState = 'walkIn';
   /** Eye glow 0..1 (lamp on a Driftborn). */
@@ -241,11 +241,11 @@ export class Diver {
     this.state = state;
   }
 
-  /** Flushed out of the lock by the purge current. */
+  /** Purged: pulled to the drain in the centre of the floor, spun by the whirlpool and sucked down. */
   flush(): void {
     this.state = 'flush';
-    this.vel.set(-1.2, 1.8, 0.2);
-    this.spin.set((Math.random() - 0.5) * 3, (Math.random() - 0.5) * 4, 3 + Math.random() * 2);
+    this.flushT = 0;
+    this.flushFrom.copy(this.group.position);
   }
 
   /** A Driftborn that got in turns around and rushes at the glass. */
@@ -262,17 +262,24 @@ export class Diver {
     const b = this.body;
 
     if (this.state === 'flush') {
-      this.vel.x -= 9 * dt;
-      this.vel.y -= 0.6 * dt;
-      g.position.addScaledVector(this.vel, dt);
-      b.rotation.x += this.spin.x * dt;
-      b.rotation.y += this.spin.y * dt;
-      b.rotation.z += this.spin.z * dt;
-      this.armL.rotation.z = -1.2 + Math.sin(this.t * 9) * 0.5;
-      this.armR.rotation.z = 1.2 + Math.cos(this.t * 8) * 0.5;
-      this.legL.rotation.x = Math.sin(this.t * 7) * 0.8;
-      this.legR.rotation.x = Math.cos(this.t * 7) * 0.8;
-      if (g.position.x < -7.5) this.state = 'gone';
+      this.flushT += dt;
+      const k = Math.min(1, this.flushT / 1.5);
+      // First a jolt and a slide to the drain, then the whirlpool spins faster and pulls him under.
+      const pull = Math.min(1, k / 0.25);
+      const ease = pull * pull * (3 - 2 * pull);
+      g.position.x = this.flushFrom.x * (1 - ease);
+      g.position.z = this.flushFrom.z * (1 - ease);
+      const sink = Math.max(0, (k - 0.25) / 0.75);
+      g.position.y = -sink * sink * 2.6;
+      g.rotation.y += (2 + k * k * 22) * dt;
+      b.rotation.z = Math.sin(this.t * 6) * 0.15 * (1 - sink);
+      g.scale.setScalar(1 - sink * 0.35);
+      this.armL.rotation.z = -1.4 - Math.sin(this.t * 11) * 0.4;
+      this.armR.rotation.z = 1.4 + Math.cos(this.t * 10) * 0.4;
+      this.armL.rotation.x = this.armR.rotation.x = -2.4;
+      this.legL.rotation.x = Math.sin(this.t * 9) * 0.6;
+      this.legR.rotation.x = Math.cos(this.t * 9) * 0.6;
+      if (k >= 1) this.state = 'gone';
       return;
     }
 

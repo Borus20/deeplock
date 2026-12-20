@@ -134,7 +134,7 @@ export const de: Dict = {
   m_9: 'Wir haben eine Wärmebildkamera eingebaut. Sie sind so kalt wie das Wasser.',
   m_10: 'Der Pulsmonitor läuft. Ihre Herzen schlagen kaum. Unter 40 ist kein Herz.',
   m_endless: 'Das ist alles, was ich weiß. Ab jetzt gibt es nur dich, die Schleuse und die Dunkelheit. Bleib wach.',
-  chief: '— Chef Vos',
+  chief: '— Vos, Stationsleiter',
 
   new_rule: 'Neue Regel',
   new_tell: 'Neues Zeichen',
@@ -165,6 +165,7 @@ export const de: Dict = {
   combo_x: 'Combo ×{x}',
   fast: 'Schnell!',
   golden_here: 'Ein Perlenkurier! Richtig einlassen bringt fettes Trinkgeld.',
+  gold_badge: '⭐ Perlenkurier: richtig einlassen für ×{x} Trinkgeld',
 
   shift_done: 'Schicht {n} geschafft',
   st_processed: 'Taucher',

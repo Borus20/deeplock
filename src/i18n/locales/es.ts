@@ -134,7 +134,7 @@ export const es: Dict = {
   m_9: 'Hemos instalado una cámara térmica. Están tan fríos como el agua.',
   m_10: 'El monitor de pulso ya funciona. Sus corazones apenas laten. Menos de 40 no es un corazón.',
   m_endless: 'Eso es todo lo que sé. A partir de aquí estáis tú, la esclusa y la oscuridad. Atención.',
-  chief: '— Jefe Vos',
+  chief: '— Vos, jefe de la estación',
 
   new_rule: 'Nueva regla',
   new_tell: 'Nueva señal de Abisal',
@@ -165,6 +165,7 @@ export const es: Dict = {
   combo_x: 'Combo ×{x}',
   fast: '¡Rápido!',
   golden_here: '¡Un mensajero de perlas! Admítelo bien y habrá gran propina.',
+  gold_badge: '⭐ Mensajero perla: déjalo pasar bien y propina ×{x}',
 
   shift_done: 'Turno {n} completado',
   st_processed: 'Buzos',

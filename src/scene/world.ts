@@ -123,6 +123,10 @@ export class World {
 
   diver: Diver | null = null;
   private leaving: Diver[] = [];
+  private drain!: THREE.Mesh;
+  private drainSwirl!: THREE.Group;
+  private drainOpen = 0;
+  private drainTarget = 0;
   private spawnOpts: SpawnOpts = { cold: false, eyes: false, sinks: false };
   private breath = 0;
 
@@ -269,6 +273,26 @@ export class World {
     ringMark.rotation.x = -Math.PI / 2;
     ringMark.position.y = 0.015;
     s.add(ringMark);
+    // The drain itself: closed until a purge opens it into a dark whirlpool.
+    this.drain = new THREE.Mesh(new THREE.CircleGeometry(0.84, 48), new THREE.MeshBasicMaterial({ color: 0x010407, transparent: true, opacity: 0.94, depthWrite: false, fog: false }));
+    this.drain.rotation.x = -Math.PI / 2;
+    this.drain.position.y = 0.017;
+    this.drain.scale.setScalar(0.001);
+    this.drain.renderOrder = 10;
+    s.add(this.drain);
+    // Three thin arcs that spin like a whirlpool.
+    this.drainSwirl = new THREE.Group();
+    const swirlMat = new THREE.MeshBasicMaterial({ color: 0x29e0ff, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false, fog: false });
+    for (let i = 0; i < 3; i++) {
+      const r = 0.22 + i * 0.2;
+      const arc = new THREE.Mesh(new THREE.RingGeometry(r, r + 0.035, 32, 1, i * 2.1, Math.PI * 0.85), swirlMat);
+      arc.renderOrder = 11;
+      this.drainSwirl.add(arc);
+    }
+    this.drainSwirl.rotation.x = -Math.PI / 2;
+    this.drainSwirl.position.y = 0.019;
+    this.drainSwirl.scale.setScalar(0.001);
+    s.add(this.drainSwirl);
 
     // Curved wall.
     const R = 4.6;
@@ -530,13 +554,18 @@ export class World {
       this.openHatch('L', 1.6);
       d.walkTo(-5.8, 0, 3.4, 'walkOut');
     } else {
-      this.openHatch('L', 1.8);
       this.alarm = 1.8;
       this.shake(0.35);
       this.flash(0xff2030, 0.25);
+      this.drainTarget = 1;
+      setTimeout(() => (this.drainTarget = 0), 1700);
       d.flush();
       const at = new THREE.Vector3();
-      for (let i = 0; i < 70; i++) this.bubbles.emit(at.set((Math.random() - 0.5) * 3, 0.05, (Math.random() - 0.5) * 2), false, 0.2, 2.4);
+      for (let i = 0; i < 50; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const r = 0.9 + Math.random() * 0.8;
+        this.bubbles.emit(at.set(Math.cos(a) * r, 0.05, Math.sin(a) * r), false, 0.2, 2.4);
+      }
     }
   }
 
@@ -744,6 +773,12 @@ export class World {
         }
       }
     }
+    // Drain whirlpool.
+    this.drainOpen += (this.drainTarget - this.drainOpen) * Math.min(1, dt * (this.drainTarget ? 9 : 4));
+    const ds = Math.max(0.001, this.drainOpen);
+    this.drain.scale.setScalar(ds);
+    this.drainSwirl.scale.setScalar(ds);
+    this.drainSwirl.rotation.z -= dt * 9;
     this.leaving = this.leaving.filter((d) => {
       d.update(dt);
       if (d.state === 'gone') {
@@ -779,8 +814,7 @@ export class World {
     (this.lampCone.material as THREE.ShaderMaterial).uniforms.uStrength.value = (this.lampLight.intensity / 24) * 0.14;
 
     // Water.
-    const purgeCurrent = alarmOn ? -2.2 : 0;
-    this.snow.current.set(purgeCurrent || 0.03, alarmOn ? 0.4 : -0.03, 0);
+    this.snow.current.set(0.03, this.drainOpen > 0.3 ? -1.6 : -0.03, 0);
     this.snow.update(dt, t);
     this.bubbles.update(dt, this.snow.current);
     this.caustics.uniforms.uTime.value = t;

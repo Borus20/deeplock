@@ -134,7 +134,7 @@ export const tr: Dict = {
   m_9: 'Termal kamera taktık. Su kadar soğuklar.',
   m_10: 'Nabız monitörü çalışıyor. Kalpleri zar zor atıyor. 40ın altı kalp değildir.',
   m_endless: 'Bildiklerim bu kadar. Bundan sonrası sen, hava kilidi ve karanlık. Uyanık kal.',
-  chief: '— Şef Vos',
+  chief: '— Vos, istasyon şefi',
 
   new_rule: 'Yeni kural',
   new_tell: 'Yeni işaret',
@@ -165,6 +165,7 @@ export const tr: Dict = {
   combo_x: 'Kombo ×{x}',
   fast: 'Hızlı!',
   golden_here: 'Bir inci kuryesi! Doğru kabul edersen büyük bahşiş var.',
+  gold_badge: '⭐ İnci kurye: doğru içeri al, bahşiş ×{x}',
 
   shift_done: 'Vardiya {n} tamamlandı',
   st_processed: 'Dalgıç',

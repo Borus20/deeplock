@@ -134,7 +134,7 @@ export const id: Dict = {
   m_9: 'Kami memasang kamera termal. Mereka sedingin air laut.',
   m_10: 'Monitor denyut sudah aktif. Jantung mereka nyaris tak berdetak. Di bawah 40 itu bukan jantung.',
   m_endless: 'Hanya itu yang kutahu. Mulai sekarang tinggal kamu, airlock, dan kegelapan. Tetap waspada.',
-  chief: '— Kepala Vos',
+  chief: '— Vos, kepala stasiun',
 
   new_rule: 'Aturan baru',
   new_tell: 'Tanda Driftborn baru',
@@ -165,6 +165,7 @@ export const id: Dict = {
   combo_x: 'Kombo ×{x}',
   fast: 'Cepat!',
   golden_here: 'Kurir mutiara! Izinkan dengan benar untuk tip besar.',
+  gold_badge: '⭐ Kurir Mutiara: izinkan dengan benar, tip ×{x}',
 
   shift_done: 'Sif {n} selesai',
   st_processed: 'Penyelam',

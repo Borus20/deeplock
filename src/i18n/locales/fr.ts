@@ -134,7 +134,7 @@ export const fr: Dict = {
   m_9: 'On a installé une caméra thermique. Ils sont aussi froids que l’eau.',
   m_10: 'Le moniteur de pouls est en service. Leur cœur bat à peine. Sous 40, ce n’est pas un cœur.',
   m_endless: 'C’est tout ce que je sais. À partir d’ici, il n’y a plus que toi, le sas et le noir. Reste vigilant.',
-  chief: '— Chef Vos',
+  chief: '— Vos, chef de la station',
 
   new_rule: 'Nouvelle règle',
   new_tell: 'Nouveau signe d’Abyssal',
@@ -165,6 +165,7 @@ export const fr: Dict = {
   combo_x: 'Combo ×{x}',
   fast: 'Rapide !',
   golden_here: 'Un coursier des perles ! Admets-le correctement pour un gros pourboire.',
+  gold_badge: '⭐ Coursier perle : bien admis, pourboire ×{x}',
 
   shift_done: 'Service {n} terminé',
   st_processed: 'Plongeurs',

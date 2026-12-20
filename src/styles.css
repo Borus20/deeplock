@@ -102,7 +102,7 @@ kbd {
 html.rtl .title::before { background: linear-gradient(270deg, rgba(1, 10, 16, 0.85), rgba(1, 10, 16, 0.4) 45%, transparent 70%); }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 .logo {
-  position: relative; margin: 0; font-size: clamp(52px, 9vw, 124px); font-weight: 900; letter-spacing: 0.1em; line-height: 0.9;
+  position: relative; margin: 0; font-size: clamp(44px, 7.4vw, 92px); font-weight: 900; letter-spacing: 0.1em; line-height: 0.9; width: max-content;
   background: linear-gradient(180deg, #ffffff 0%, #b5fbff 40%, #3fd6f0 75%, #127aa8 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 22px rgba(77, 252, 255, 0.45)) drop-shadow(0 4px 0 rgba(0, 40, 60, 0.8));
@@ -194,6 +194,7 @@ html.rtl .tag-name { text-align: end; }
 .tag.gold { background: linear-gradient(160deg, rgba(80, 60, 10, 0.7), rgba(30, 20, 4, 0.75)); }
 .tag.gold::before { background: linear-gradient(135deg, #fff1a8, #ffb300, #fff1a8); }
 .tag.gold .tag-name { color: var(--gold); text-shadow: 0 0 14px rgba(255, 210, 58, 0.6); }
+.tag-gold { margin-top: 8px; padding: 5px 9px; border-radius: 8px; font-size: 0.74rem; font-weight: 700; color: #ffe58a; background: rgba(255, 210, 58, 0.14); border: 1px solid rgba(255, 210, 58, 0.45); }
 .tag-empty { display: grid; place-items: center; min-height: 140px; color: var(--muted); text-align: center; }
 .tag-empty p { margin: 8px 0 0; font-size: 0.85rem; }
 .radar { width: 64px; height: 64px; border-radius: 50%; border: 1px solid rgba(77, 252, 255, 0.35); position: relative; background: radial-gradient(circle, rgba(77, 252, 255, 0.12), transparent 70%); }

@@ -133,7 +133,7 @@ export const en = {
   m_9: 'We installed a thermal camera. They are as cold as the water.',
   m_10: 'The pulse monitor is live. Their hearts barely beat. Under 40 is not a heart.',
   m_endless: 'That’s everything I know. From here on it’s you, the lock and the dark. Stay sharp.',
-  chief: '— Chief Vos',
+  chief: '— Vos, station chief',
 
   new_rule: 'New rule',
   new_tell: 'New Driftborn sign',
@@ -164,6 +164,7 @@ export const en = {
   combo_x: 'Combo ×{x}',
   fast: 'Fast!',
   golden_here: 'A Pearl Courier! Admit them correctly for a big tip.',
+  gold_badge: '⭐ Pearl Courier: admit correctly for ×{x} tips',
 
   shift_done: 'Shift {n} complete',
   st_processed: 'Divers',

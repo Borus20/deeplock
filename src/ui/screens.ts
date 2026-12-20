@@ -2,6 +2,7 @@ import { sfx } from '../audio';
 import {
   COMBO, DECO_DIV, ENDLESS_FROM, GOLDEN_TIP, MAX_SEALS, MUTATOR_ICON, MUTATOR_TEXT, PAY, PULSE_MIN, RULE_HINT, RULE_ICON, RULE_TEXT,
   SHOP, SPEED_BONUS, TELL_HINT, TELL_ICON, TELL_TEXT, UNLOCKS, type Mutator,
+  FIRST, LAST,
 } from '../game/data';
 import { LANGS, detectLang, fmtNum, lang, setLang } from '../i18n';
 import { countryName, flag } from '../net/country';
@@ -45,7 +46,7 @@ export function openHowto(): void {
     .map((r) => `<li><span class="ri">${RULE_ICON[r]}</span><div><span class="tag-s">${L('from_shift', { n: unlockOf((u) => u.rule === r) })}</span><b>${L(RULE_TEXT[r], { div: DECO_DIV })}</b><small>${L(RULE_HINT[r], { div: DECO_DIV })}</small></div></li>`)
     .join('');
   const tells = (Object.keys(TELL_TEXT) as (keyof typeof TELL_TEXT)[])
-    .map((x) => `<li><span class="ri">${TELL_ICON[x]}</span><div><span class="tag-s">${L('from_shift', { n: unlockOf((u) => u.tell === x) })}</span><b>${L(TELL_TEXT[x], { min: PULSE_MIN })}</b><small>${L(TELL_HINT[x], { name: '…', pulse: 18, min: PULSE_MIN })}</small></div></li>`)
+    .map((x) => `<li><span class="ri">${TELL_ICON[x]}</span><div><span class="tag-s">${L('from_shift', { n: unlockOf((u) => u.tell === x) })}</span><b>${L(TELL_TEXT[x], { min: PULSE_MIN })}</b><small>${L(TELL_HINT[x], { name: `${FIRST[0]} ${LAST[0]}`, pulse: 18, min: PULSE_MIN })}</small></div></li>`)
     .join('');
   const keys: [string, string][] = [
     ['A', L('admit')], ['D', L('deny')], ['P', L('purge')], ['S', L('sonar')], ['L', L('lamp')], ['T', L('thermal')],

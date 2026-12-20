@@ -5,6 +5,7 @@ import { Run, Shift, comboMul, dailyNumber, type Outcome } from './game/session'
 import {
   ENDLESS_FROM, ITEM_ICON, ITEM_NAME, MAX_SEALS, MUTATOR_ICON, MUTATOR_TEXT, RULE_HINT, RULE_ICON, RULE_TEXT, SHOP,
   TELL_HINT, TELL_ICON, TELL_TEXT, UNLOCKS, DECO_DIV, PULSE_MIN, shopPrice, type Tell,
+  FIRST, LAST,
 } from './game/data';
 import { randomLook, type Action, type Visitor } from './game/visitor';
 import { Rng, hashString } from './game/rng';
@@ -427,7 +428,7 @@ function showIntro(): void {
   const reveal = c.newRule
     ? { kind: L('new_rule'), icon: RULE_ICON[c.newRule], text: L(RULE_TEXT[c.newRule], { div: DECO_DIV }), hint: L(RULE_HINT[c.newRule], { div: DECO_DIV }) }
     : c.newTell
-      ? { kind: L('new_tell'), icon: TELL_ICON[c.newTell], text: L(TELL_TEXT[c.newTell], { min: PULSE_MIN }), hint: L(TELL_HINT[c.newTell], { name: '…', pulse: 20, min: PULSE_MIN }) }
+      ? { kind: L('new_tell'), icon: TELL_ICON[c.newTell], text: L(TELL_TEXT[c.newTell], { min: PULSE_MIN }), hint: L(TELL_HINT[c.newTell], { name: `${FIRST[0]} ${LAST[0]}`, pulse: 20, min: PULSE_MIN }) }
       : null;
   const checks = [
     ...[...c.rules].map((r) => `<li>${RULE_ICON[r]} ${L(RULE_TEXT[r], { div: DECO_DIV })}</li>`),

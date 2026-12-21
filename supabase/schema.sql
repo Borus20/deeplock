@@ -96,6 +96,7 @@ create policy "dl scores are public" on public.dl_scores for select using (not f
 revoke all on public.dl_runs from anon, authenticated;
 revoke all on public.dl_scores from anon, authenticated;
 grant select (id, name, score, shift, client_id, created_at, country) on public.dl_scores to anon, authenticated;
+grant select on public.dl_scores to service_role; -- for the backup job
 
 -- ---------------------------------------------------------------- helpers
 create or replace function public.dl_ip_hash() returns text

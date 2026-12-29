@@ -4,6 +4,8 @@ You run the night airlock of Marrow Station, 3,400 metres under the sea. Divers 
 crew who want a hot meal. Some are Driftborn: copies of real people whose papers are perfect and who give themselves
 away in one small way. Let them in, send them back, or flood the lock, before their air runs out.
 
+![A diver in a white suit stands in the airlock](docs/airlock.webp)
+
 A 3D game for the browser, on computers and phones. Station, divers, sounds and music are all made by code.
 
 ## Rules

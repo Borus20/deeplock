@@ -217,30 +217,37 @@ export const en = {
   lb_you: 'you',
 
   g_goal_t: 'The job',
-  g_goal: 'You run the night airlock of Marrow Station, 3400 m under the sea. Divers arrive one at a time. Check each one, then Admit, Deny or Purge before their air runs out. A shift lasts from 00:00 to 06:00.',
+  g_goal:
+    'You run the night airlock of Marrow Station, 3400 m under the sea. Divers arrive one at a time. Check each one, then Admit, Deny or Purge before their air runs out. A shift lasts from 00:00 to 06:00.',
   g_controls_t: 'Controls',
-  g_controls: 'Click or tap the buttons. On a phone, switch the bottom panel between Tag, Manifest, Log and Rules.',
+  g_controls:
+    'Click or tap the buttons. On a phone, switch the bottom panel between Tag, Manifest, Log and Rules.',
   g_actions_t: 'Decisions',
   g_admit: 'Admit: their papers pass every rule and there is no Driftborn sign.',
   g_deny: 'Deny: a human whose papers break a rule.',
   g_purge: 'Purge: flood the lock and flush out a Driftborn. Never a human.',
   g_rules_t: 'Checks',
   g_tells_t: 'Driftborn signs',
-  g_tells: 'A Driftborn copies a real person perfectly, so its papers always pass. Each one shows exactly one sign.',
+  g_tells:
+    'A Driftborn copies a real person perfectly, so its papers always pass. Each one shows exactly one sign.',
   g_pay_t: 'Pay',
   g_base: 'Base pay',
   g_golden: 'Pearl Courier (gold suit), admitted correctly: +{x}× tip.',
-  g_combo: 'Combo: every {step} correct decisions in a row add ×{bonus}, up to ×{max}. Any mistake resets it.',
+  g_combo:
+    'Combo: every {step} correct decisions in a row add ×{bonus}, up to ×{max}. Any mistake resets it.',
   g_speed: 'Speed: deciding early adds up to +{pct}%.',
   g_mistakes_t: 'Mistakes',
-  g_strike: 'These cost a hull seal: admitting bad papers, denying good papers, purging a human, letting a Driftborn in.',
-  g_soft: 'These break the combo but cost no seal: denying a Driftborn (it comes back later) and letting a diver’s air run out.',
+  g_strike:
+    'These cost a hull seal: admitting bad papers, denying good papers, purging a human, letting a Driftborn in.',
+  g_soft:
+    'These break the combo but cost no seal: denying a Driftborn (it comes back later) and letting a diver’s air run out.',
   g_seals: 'You have {n} hull seals. Lose them all and the run ends. A shift without mistakes repairs one.',
   g_shop_t: 'Supply locker',
   g_events_t: 'Endless shifts',
   g_events: 'From shift {n} there is no end, and a shift may bring an event:',
   g_daily_t: 'Daily dive',
-  g_daily: 'One long shift with every rule, the same for everyone today. Share your result card and keep your streak.',
+  g_daily:
+    'One long shift with every rule, the same for everyone today. Share your result card and keep your streak.',
   from_shift: 'shift {n}',
 
   l_h1: 'Long trip. Can I come in?',

@@ -218,24 +218,29 @@ export const tr: Dict = {
   lb_you: 'sen',
 
   g_goal_t: 'İş',
-  g_goal: 'Denizin 3400 m altındaki Marrow İstasyonunun gece hava kilidi sende. Dalgıçlar teker teker gelir. Her birini kontrol et, sonra havası bitmeden kabul et, reddet ya da tahliye et. Bir vardiya 00:00’dan 06:00’ya sürer.',
+  g_goal:
+    'Denizin 3400 m altındaki Marrow İstasyonunun gece hava kilidi sende. Dalgıçlar teker teker gelir. Her birini kontrol et, sonra havası bitmeden kabul et, reddet ya da tahliye et. Bir vardiya 00:00’dan 06:00’ya sürer.',
   g_controls_t: 'Kontroller',
-  g_controls: 'Düğmelere tıkla ya da dokun. Telefonda alt paneli Künye, Liste, Kayıt ve Kurallar arasında değiştir.',
+  g_controls:
+    'Düğmelere tıkla ya da dokun. Telefonda alt paneli Künye, Liste, Kayıt ve Kurallar arasında değiştir.',
   g_actions_t: 'Kararlar',
   g_admit: 'Kabul et: belgeler her kurala uyuyor ve hiçbir işaret yok.',
   g_deny: 'Reddet: belgeleri bir kuralı çiğneyen bir insan.',
   g_purge: 'Tahliye: kilidi su bastır ve Derinlik Doğanı dışarı at. Asla bir insanı değil.',
   g_rules_t: 'Kontroller',
   g_tells_t: 'Derinlik Doğanların işaretleri',
-  g_tells: 'Derinlik Doğan gerçek bir insanı kusursuz kopyalar, bu yüzden belgeleri hep geçer. Her birinde tam olarak bir işaret vardır.',
+  g_tells:
+    'Derinlik Doğan gerçek bir insanı kusursuz kopyalar, bu yüzden belgeleri hep geçer. Her birinde tam olarak bir işaret vardır.',
   g_pay_t: 'Ödeme',
   g_base: 'Temel ödeme',
   g_golden: 'İnci kuryesi (altın kıyafet), doğru kabul edilirse: +{x}× bahşiş.',
   g_combo: 'Kombo: art arda her {step} doğru karar ×{bonus} ekler, en fazla ×{max}. Her hata sıfırlar.',
   g_speed: 'Hız: erken karar vermek +%{pct}’e kadar ekler.',
   g_mistakes_t: 'Hatalar',
-  g_strike: 'Bir contaya mal olur: kötü belgeyi kabul etmek, iyi belgeyi reddetmek, bir insanı tahliye etmek, bir Derinlik Doğanı içeri almak.',
-  g_soft: 'Komboyu bozar ama conta götürmez: bir Derinlik Doğanı reddetmek (sonra geri gelir) ve bir dalgıcın havasının bitmesine izin vermek.',
+  g_strike:
+    'Bir contaya mal olur: kötü belgeyi kabul etmek, iyi belgeyi reddetmek, bir insanı tahliye etmek, bir Derinlik Doğanı içeri almak.',
+  g_soft:
+    'Komboyu bozar ama conta götürmez: bir Derinlik Doğanı reddetmek (sonra geri gelir) ve bir dalgıcın havasının bitmesine izin vermek.',
   g_seals: '{n} gövde contan var. Hepsi giderse oyun biter. Hatasız bir vardiya bir tanesini onarır.',
   g_shop_t: 'Malzeme dolabı',
   g_events_t: 'Sonsuz vardiyalar',

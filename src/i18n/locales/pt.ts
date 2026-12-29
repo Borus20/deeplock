@@ -218,30 +218,36 @@ export const pt: Dict = {
   lb_you: 'você',
 
   g_goal_t: 'O trabalho',
-  g_goal: 'Você cuida da eclusa noturna da Estação Marrow, 3400 m sob o mar. Os mergulhadores chegam um por vez. Confira cada um e então admita, negue ou expulse antes que o ar acabe. Um turno vai de 00:00 a 06:00.',
+  g_goal:
+    'Você cuida da eclusa noturna da Estação Marrow, 3400 m sob o mar. Os mergulhadores chegam um por vez. Confira cada um e então admita, negue ou expulse antes que o ar acabe. Um turno vai de 00:00 a 06:00.',
   g_controls_t: 'Controles',
-  g_controls: 'Clique ou toque nos botões. No celular, troque o painel de baixo entre Plaqueta, Lista, Registro e Regras.',
+  g_controls:
+    'Clique ou toque nos botões. No celular, troque o painel de baixo entre Plaqueta, Lista, Registro e Regras.',
   g_actions_t: 'Decisões',
   g_admit: 'Admitir: os papéis passam em todas as regras e não há sinal de Abissal.',
   g_deny: 'Negar: um humano cujos papéis quebram uma regra.',
   g_purge: 'Expulsar: inundar a eclusa e jogar um Abissal para fora. Nunca um humano.',
   g_rules_t: 'Verificações',
   g_tells_t: 'Sinais dos Abissais',
-  g_tells: 'Um Abissal copia uma pessoa real com perfeição, então os papéis sempre passam. Cada um mostra exatamente um sinal.',
+  g_tells:
+    'Um Abissal copia uma pessoa real com perfeição, então os papéis sempre passam. Cada um mostra exatamente um sinal.',
   g_pay_t: 'Pagamento',
   g_base: 'Pagamento base',
   g_golden: 'Mensageiro das pérolas (traje dourado), admitido corretamente: +{x}× de gorjeta.',
   g_combo: 'Combo: a cada {step} acertos seguidos soma ×{bonus}, até ×{max}. Qualquer erro zera.',
   g_speed: 'Velocidade: decidir cedo soma até +{pct}%.',
   g_mistakes_t: 'Erros',
-  g_strike: 'Custam uma vedação: admitir papéis ruins, negar papéis bons, expulsar um humano, deixar um Abissal entrar.',
-  g_soft: 'Quebram o combo, mas não custam vedação: negar um Abissal (ele volta depois) e deixar o ar de um mergulhador acabar.',
+  g_strike:
+    'Custam uma vedação: admitir papéis ruins, negar papéis bons, expulsar um humano, deixar um Abissal entrar.',
+  g_soft:
+    'Quebram o combo, mas não custam vedação: negar um Abissal (ele volta depois) e deixar o ar de um mergulhador acabar.',
   g_seals: 'Você tem {n} vedações. Perdeu todas, acabou. Um turno sem erros repara uma.',
   g_shop_t: 'Almoxarifado',
   g_events_t: 'Turnos sem fim',
   g_events: 'A partir do turno {n} não há fim, e um turno pode trazer um evento:',
   g_daily_t: 'Mergulho do dia',
-  g_daily: 'Um turno longo com todas as regras, igual para todo mundo hoje. Compartilhe seu cartão e mantenha a sequência.',
+  g_daily:
+    'Um turno longo com todas as regras, igual para todo mundo hoje. Compartilhe seu cartão e mantenha a sequência.',
   from_shift: 'turno {n}',
 
   l_h1: 'Viagem longa. Posso entrar?',

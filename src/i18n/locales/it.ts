@@ -218,30 +218,37 @@ export const it: Dict = {
   lb_you: 'tu',
 
   g_goal_t: 'Il lavoro',
-  g_goal: 'Gestisci la camera stagna notturna della stazione Marrow, 3400 m sotto il mare. I sub arrivano uno alla volta. Controlla ognuno, poi ammetti, respingi o espelli prima che finisca l’aria. Un turno va dalle 00:00 alle 06:00.',
+  g_goal:
+    'Gestisci la camera stagna notturna della stazione Marrow, 3400 m sotto il mare. I sub arrivano uno alla volta. Controlla ognuno, poi ammetti, respingi o espelli prima che finisca l’aria. Un turno va dalle 00:00 alle 06:00.',
   g_controls_t: 'Comandi',
-  g_controls: 'Clicca o tocca i pulsanti. Sul telefono cambia il pannello in basso tra Piastrina, Lista, Registro e Regole.',
+  g_controls:
+    'Clicca o tocca i pulsanti. Sul telefono cambia il pannello in basso tra Piastrina, Lista, Registro e Regole.',
   g_actions_t: 'Decisioni',
   g_admit: 'Ammetti: i documenti rispettano ogni regola e non c’è alcun segno di Abissale.',
   g_deny: 'Respingi: un umano con documenti che violano una regola.',
   g_purge: 'Espelli: allaga la camera e caccia fuori un Abissale. Mai un umano.',
   g_rules_t: 'Controlli',
   g_tells_t: 'Segni degli Abissali',
-  g_tells: 'Un Abissale copia alla perfezione una persona vera, quindi i suoi documenti passano sempre. Ognuno mostra esattamente un segno.',
+  g_tells:
+    'Un Abissale copia alla perfezione una persona vera, quindi i suoi documenti passano sempre. Ognuno mostra esattamente un segno.',
   g_pay_t: 'Paga',
   g_base: 'Paga base',
   g_golden: 'Corriere delle perle (tuta d’oro), ammesso correttamente: +{x}× di mancia.',
-  g_combo: 'Combo: ogni {step} decisioni giuste di fila aggiungono ×{bonus}, fino a ×{max}. Qualsiasi errore la azzera.',
+  g_combo:
+    'Combo: ogni {step} decisioni giuste di fila aggiungono ×{bonus}, fino a ×{max}. Qualsiasi errore la azzera.',
   g_speed: 'Velocità: decidere presto aggiunge fino a +{pct}%.',
   g_mistakes_t: 'Errori',
-  g_strike: 'Costano una guarnizione: ammettere documenti sbagliati, respingere documenti buoni, espellere un umano, far entrare un Abissale.',
-  g_soft: 'Rompono la combo ma non costano guarnizioni: respingere un Abissale (torna più tardi) e lasciar finire l’aria a un sub.',
+  g_strike:
+    'Costano una guarnizione: ammettere documenti sbagliati, respingere documenti buoni, espellere un umano, far entrare un Abissale.',
+  g_soft:
+    'Rompono la combo ma non costano guarnizioni: respingere un Abissale (torna più tardi) e lasciar finire l’aria a un sub.',
   g_seals: 'Hai {n} guarnizioni. Se le perdi tutte, la partita finisce. Un turno senza errori ne ripara una.',
   g_shop_t: 'Magazzino',
   g_events_t: 'Turni infiniti',
   g_events: 'Dal turno {n} non c’è fine, e un turno può portare un evento:',
   g_daily_t: 'Immersione del giorno',
-  g_daily: 'Un lungo turno con tutte le regole, uguale per tutti oggi. Condividi la tua scheda e tieni la serie.',
+  g_daily:
+    'Un lungo turno con tutte le regole, uguale per tutti oggi. Condividi la tua scheda e tieni la serie.',
   from_shift: 'turno {n}',
 
   l_h1: 'Viaggio lungo. Posso entrare?',

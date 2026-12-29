@@ -8,8 +8,16 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import type { Look } from '../game/visitor';
 import { Diver } from './diver';
 import {
-  Bubbles, Snow, causticsMaterial, gratingTexture, panelTexture, portholeMaterial, shaftMaterial, smudgeTexture,
-  spriteTexture, thermalMaterial,
+  Bubbles,
+  Snow,
+  causticsMaterial,
+  gratingTexture,
+  panelTexture,
+  portholeMaterial,
+  shaftMaterial,
+  smudgeTexture,
+  spriteTexture,
+  thermalMaterial,
 } from './fx';
 
 const FinalShader = {
@@ -78,6 +86,7 @@ const CAM = {
   menuRtl: { p: new THREE.Vector3(-0.4, 1.85, 5.3), l: new THREE.Vector3(1.15, 1.35, 0) },
   menuTall: { p: new THREE.Vector3(0, 1.55, 6.4), l: new THREE.Vector3(0, 0.75, 0) },
 };
+
 type CamKey = keyof typeof CAM;
 
 export class World {
@@ -118,7 +127,15 @@ export class World {
   private hatchTarget = { L: 0, R: 0 };
   private wheelL!: THREE.Object3D;
   private wheelR!: THREE.Object3D;
-  private sonarRings: { mesh: THREE.Mesh; t: number; from: number; to: number; dur: number; delay: number; floor: boolean }[] = [];
+  private sonarRings: {
+    mesh: THREE.Mesh;
+    t: number;
+    from: number;
+    to: number;
+    dur: number;
+    delay: number;
+    floor: boolean;
+  }[] = [];
   private sparkles: THREE.Points;
 
   diver: Diver | null = null;
@@ -147,7 +164,12 @@ export class World {
 
   constructor(canvas: HTMLCanvasElement) {
     const mobile = matchMedia('(pointer: coarse)').matches;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
+    this.renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: false,
+      powerPreference: 'high-performance',
+      stencil: false,
+    });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 1.75));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.0;
@@ -175,7 +197,10 @@ export class World {
     this.key.shadow.bias = -0.0004;
     this.key.shadow.radius = 4;
     this.scene.add(this.key, this.key.target);
-    for (const [x, c] of [[-3.2, 0x1ec8ff], [3.2, 0x3a6dff]] as const) {
+    for (const [x, c] of [
+      [-3.2, 0x1ec8ff],
+      [3.2, 0x3a6dff],
+    ] as const) {
       const p = new THREE.PointLight(c, 4, 9, 1.6);
       p.position.set(x, 2.8, -2.8);
       this.rims.push(p);
@@ -185,7 +210,10 @@ export class World {
     front.position.set(0, 2.2, 3.2);
     this.rims.push(front);
     this.scene.add(front);
-    this.hatchLight = { L: new THREE.PointLight(0x1a7dff, 2.5, 5, 1.6), R: new THREE.PointLight(0xffb14a, 2.5, 5, 1.6) };
+    this.hatchLight = {
+      L: new THREE.PointLight(0x1a7dff, 2.5, 5, 1.6),
+      R: new THREE.PointLight(0xffb14a, 2.5, 5, 1.6),
+    };
     this.hatchLight.L.position.set(-3.9, 1.3, 0.2);
     this.hatchLight.R.position.set(3.9, 1.3, 0.2);
     this.scene.add(this.hatchLight.L, this.hatchLight.R);
@@ -222,7 +250,17 @@ export class World {
       sp.set([Math.cos(a) * r, 0.2 + Math.random() * 1.9, Math.sin(a) * r], i * 3);
     }
     sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-    this.sparkles = new THREE.Points(sg, new THREE.PointsMaterial({ map: sprite, color: 0xffe08a, size: 0.09, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    this.sparkles = new THREE.Points(
+      sg,
+      new THREE.PointsMaterial({
+        map: sprite,
+        color: 0xffe08a,
+        size: 0.09,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
+    );
     this.sparkles.visible = false;
     this.scene.add(this.sparkles);
 
@@ -241,18 +279,26 @@ export class World {
     if (mobile) this.setQuality('low', false);
   }
 
-  // ------------------------------------------------------------ building the lock
+  // building the lock
   private buildChamber(): void {
     const s = this.scene;
     const panel = panelTexture();
     panel.repeat.set(7, 1);
-    const wallMat = new THREE.MeshStandardMaterial({ map: panel, roughness: 0.55, metalness: 0.55, color: 0xb8c8d0 });
+    const wallMat = new THREE.MeshStandardMaterial({
+      map: panel,
+      roughness: 0.55,
+      metalness: 0.55,
+      color: 0xb8c8d0,
+    });
     const metal = new THREE.MeshStandardMaterial({ color: 0x6b7a86, roughness: 0.35, metalness: 0.85 });
     const darkMetal = new THREE.MeshStandardMaterial({ color: 0x1c242b, roughness: 0.5, metalness: 0.7 });
 
     // Floor.
     const grate = gratingTexture();
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(5.2, 48), new THREE.MeshStandardMaterial({ map: grate, roughness: 0.6, metalness: 0.6 }));
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(5.2, 48),
+      new THREE.MeshStandardMaterial({ map: grate, roughness: 0.6, metalness: 0.6 }),
+    );
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     floor.userData.heat = 0.06;
@@ -264,17 +310,32 @@ export class World {
     cau.userData.fx = true;
     s.add(cau);
     // Glowing drain ring in the centre of the floor.
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.025, 8, 64), new THREE.MeshBasicMaterial({ color: 0x29e0ff }));
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(0.85, 0.025, 8, 64),
+      new THREE.MeshBasicMaterial({ color: 0x29e0ff }),
+    );
     ring.rotation.x = Math.PI / 2;
     ring.position.y = 0.02;
     ring.userData.heat = 0.3;
     s.add(ring);
-    const ringMark = new THREE.Mesh(new THREE.RingGeometry(0.95, 1.0, 64), new THREE.MeshBasicMaterial({ color: 0xffc63a, transparent: true, opacity: 0.45 }));
+    const ringMark = new THREE.Mesh(
+      new THREE.RingGeometry(0.95, 1.0, 64),
+      new THREE.MeshBasicMaterial({ color: 0xffc63a, transparent: true, opacity: 0.45 }),
+    );
     ringMark.rotation.x = -Math.PI / 2;
     ringMark.position.y = 0.015;
     s.add(ringMark);
     // The drain itself: closed until a purge opens it into a dark whirlpool.
-    this.drain = new THREE.Mesh(new THREE.CircleGeometry(0.84, 48), new THREE.MeshBasicMaterial({ color: 0x010407, transparent: true, opacity: 0.94, depthWrite: false, fog: false }));
+    this.drain = new THREE.Mesh(
+      new THREE.CircleGeometry(0.84, 48),
+      new THREE.MeshBasicMaterial({
+        color: 0x010407,
+        transparent: true,
+        opacity: 0.94,
+        depthWrite: false,
+        fog: false,
+      }),
+    );
     this.drain.rotation.x = -Math.PI / 2;
     this.drain.position.y = 0.017;
     this.drain.scale.setScalar(0.001);
@@ -282,10 +343,20 @@ export class World {
     s.add(this.drain);
     // Three thin arcs that spin like a whirlpool.
     this.drainSwirl = new THREE.Group();
-    const swirlMat = new THREE.MeshBasicMaterial({ color: 0x29e0ff, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false, fog: false });
+    const swirlMat = new THREE.MeshBasicMaterial({
+      color: 0x29e0ff,
+      transparent: true,
+      opacity: 0.55,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      fog: false,
+    });
     for (let i = 0; i < 3; i++) {
       const r = 0.22 + i * 0.2;
-      const arc = new THREE.Mesh(new THREE.RingGeometry(r, r + 0.035, 32, 1, i * 2.1, Math.PI * 0.85), swirlMat);
+      const arc = new THREE.Mesh(
+        new THREE.RingGeometry(r, r + 0.035, 32, 1, i * 2.1, Math.PI * 0.85),
+        swirlMat,
+      );
       arc.renderOrder = 11;
       this.drainSwirl.add(arc);
     }
@@ -296,7 +367,10 @@ export class World {
 
     // Curved wall.
     const R = 4.6;
-    const wall = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 4.4, 64, 1, true, Math.PI / 2 - 0.36, Math.PI + 0.72), wallMat);
+    const wall = new THREE.Mesh(
+      new THREE.CylinderGeometry(R, R, 4.4, 64, 1, true, Math.PI / 2 - 0.36, Math.PI + 0.72),
+      wallMat,
+    );
     wall.material.side = THREE.BackSide;
     wall.position.y = 2.2;
     wall.receiveShadow = true;
@@ -317,7 +391,7 @@ export class World {
     for (const side of [-1, 1]) {
       const sw = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 4.4), wallMat);
       sw.position.set(side * 4.33, 2.2, 2.6);
-      sw.rotation.y = -side * Math.PI / 2;
+      sw.rotation.y = (-side * Math.PI) / 2;
       sw.userData.heat = 0.08;
       s.add(sw);
     }
@@ -326,35 +400,60 @@ export class World {
     ceil.rotation.x = Math.PI / 2;
     ceil.position.y = 4.4;
     s.add(ceil);
-    const lightRing = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.05, 8, 64), new THREE.MeshBasicMaterial({ color: 0xbff4ff }));
+    const lightRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.3, 0.05, 8, 64),
+      new THREE.MeshBasicMaterial({ color: 0xbff4ff }),
+    );
     lightRing.rotation.x = Math.PI / 2;
     lightRing.position.set(0, 4.3, 0.4);
     lightRing.userData.heat = 0.9;
     s.add(lightRing);
     const pipeGeo = new THREE.CylinderGeometry(0.07, 0.07, 9, 12);
-    for (const [z, y] of [[-3.6, 3.9], [-3.3, 4.1], [-3.9, 3.6]]) {
-      const pipe = new THREE.Mesh(pipeGeo, z === -3.3 ? new THREE.MeshStandardMaterial({ color: 0x8a3b22, roughness: 0.5, metalness: 0.6 }) : metal);
+    for (const [z, y] of [
+      [-3.6, 3.9],
+      [-3.3, 4.1],
+      [-3.9, 3.6],
+    ]) {
+      const pipe = new THREE.Mesh(
+        pipeGeo,
+        z === -3.3
+          ? new THREE.MeshStandardMaterial({ color: 0x8a3b22, roughness: 0.5, metalness: 0.6 })
+          : metal,
+      );
       pipe.rotation.z = Math.PI / 2;
       pipe.position.set(0, y, z);
       s.add(pipe);
     }
     // Light shafts from the ceiling.
-    for (const [x, z, c] of [[0, 0.4, 0x7fdcff], [-2.4, -2.6, 0x2ab3ff], [2.4, -2.6, 0x4b7dff]] as const) {
+    for (const [x, z, c] of [
+      [0, 0.4, 0x7fdcff],
+      [-2.4, -2.6, 0x2ab3ff],
+      [2.4, -2.6, 0x4b7dff],
+    ] as const) {
       const mat = shaftMaterial(c, x === 0 ? 0.11 : 0.07);
-      const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.25, x === 0 ? 1.6 : 1.0, 4.3, 32, 1, true), mat);
+      const cone = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.25, x === 0 ? 1.6 : 1.0, 4.3, 32, 1, true),
+        mat,
+      );
       cone.position.set(x, 2.2, z);
       cone.userData.fx = true;
       this.shafts.push(mat);
       s.add(cone);
     }
     // Portholes in the back wall.
-    for (const [x, off] of [[-2.1, 0], [2.1, 3.7]] as const) {
+    for (const [x, off] of [
+      [-2.1, 0],
+      [2.1, 3.7],
+    ] as const) {
       const th = Math.asin(x / R);
       const z = -Math.cos(th) * (R - 0.05);
       const g = new THREE.Group();
       g.position.set(x, 2.35, z);
       g.lookAt(0, 2.35, 0);
-      const frame = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.09, 12, 40), new THREE.MeshStandardMaterial({ color: 0xb08d4c, metalness: 0.9, roughness: 0.3 }));
+      const frame = new THREE.Mesh(
+        new THREE.TorusGeometry(0.58, 0.09, 12, 40),
+        new THREE.MeshStandardMaterial({ color: 0xb08d4c, metalness: 0.9, roughness: 0.3 }),
+      );
       frame.userData.heat = 0.12;
       const mat = portholeMaterial(off);
       this.portholes.push(mat);
@@ -372,7 +471,10 @@ export class World {
     }
     // Warning lights over the hatches.
     for (const side of [-1, 1]) {
-      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), new THREE.MeshBasicMaterial({ color: side < 0 ? 0x2f8cff : 0xffb347 }));
+      const lamp = new THREE.Mesh(
+        new THREE.SphereGeometry(0.09, 12, 10),
+        new THREE.MeshBasicMaterial({ color: side < 0 ? 0x2f8cff : 0xffb347 }),
+      );
       lamp.position.set(side * 4.45, 2.45, 0);
       lamp.userData.heat = 0.8;
       s.add(lamp);
@@ -385,7 +487,9 @@ export class World {
     outer.lineTo(8, 7);
     outer.lineTo(-8, 7);
     outer.lineTo(-8, -5);
-    const W = 3.9, H = 2.05, r = 0.42;
+    const W = 3.9;
+    const H = 2.05;
+    const r = 0.42;
     const hole = new THREE.Path();
     hole.moveTo(-W / 2 + r, -H / 2);
     hole.lineTo(W / 2 - r, -H / 2);
@@ -397,8 +501,18 @@ export class World {
     hole.lineTo(-W / 2, -H / 2 + r);
     hole.quadraticCurveTo(-W / 2, -H / 2, -W / 2 + r, -H / 2);
     outer.holes.push(hole);
-    const frameGeo = new THREE.ExtrudeGeometry(outer, { depth: 0.25, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3, curveSegments: 10 });
-    const frame = new THREE.Mesh(frameGeo, new THREE.MeshStandardMaterial({ color: 0x29343c, roughness: 0.45, metalness: 0.75 }));
+    const frameGeo = new THREE.ExtrudeGeometry(outer, {
+      depth: 0.25,
+      bevelEnabled: true,
+      bevelThickness: 0.06,
+      bevelSize: 0.06,
+      bevelSegments: 3,
+      curveSegments: 10,
+    });
+    const frame = new THREE.Mesh(
+      frameGeo,
+      new THREE.MeshStandardMaterial({ color: 0x29343c, roughness: 0.45, metalness: 0.75 }),
+    );
     frame.position.set(0, 1.62, 3.55);
     frame.userData.heat = 0.05;
     frame.userData.frame = true;
@@ -409,14 +523,24 @@ export class World {
       const a = (i / 26) * Math.PI * 2;
       const bx = Math.cos(a) * (W / 2 + 0.14);
       const by = Math.sin(a) * (H / 2 + 0.14);
-      const k = Math.max(Math.abs(Math.cos(a)) * (W / 2 + 0.14) / Math.abs(bx || 1), 1);
+      const k = Math.max((Math.abs(Math.cos(a)) * (W / 2 + 0.14)) / Math.abs(bx || 1), 1);
       const bolt = new THREE.Mesh(boltGeo, metal);
-      bolt.position.set(Math.max(-W / 2 - 0.14, Math.min(W / 2 + 0.14, bx * k)), 1.62 + Math.max(-H / 2 - 0.14, Math.min(H / 2 + 0.14, by * 1.6)), 3.85);
+      bolt.position.set(
+        Math.max(-W / 2 - 0.14, Math.min(W / 2 + 0.14, bx * k)),
+        1.62 + Math.max(-H / 2 - 0.14, Math.min(H / 2 + 0.14, by * 1.6)),
+        3.85,
+      );
       s.add(bolt);
     }
     const glass = new THREE.Mesh(
       new THREE.PlaneGeometry(W, H),
-      new THREE.MeshBasicMaterial({ map: smudgeTexture(), transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending }),
+      new THREE.MeshBasicMaterial({
+        map: smudgeTexture(),
+        transparent: true,
+        opacity: 0.9,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
     );
     glass.position.set(0, 1.62, 3.6);
     glass.userData.fx = true;
@@ -429,7 +553,10 @@ export class World {
     s.add(desk);
     const colors = [0x2dffb0, 0xffd23a, 0xff4d5e, 0x29d8ff, 0x2dffb0, 0x29d8ff];
     for (let i = 0; i < 18; i++) {
-      const b = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.025, 0.06), new THREE.MeshBasicMaterial({ color: colors[i % colors.length] }));
+      const b = new THREE.Mesh(
+        new THREE.BoxGeometry(0.08, 0.025, 0.06),
+        new THREE.MeshBasicMaterial({ color: colors[i % colors.length] }),
+      );
       b.position.set(-1.9 + i * 0.22 + (i > 8 ? 0.3 : 0), 0.99 + (i % 2) * 0.01, 4.2 - (i % 3) * 0.08);
       b.rotation.x = 0.18;
       b.userData.heat = 0.6;
@@ -442,23 +569,35 @@ export class World {
     const R = 4.6;
     const g = new THREE.Group();
     g.position.set(side * (R - 0.12), 1.15, 0);
-    g.rotation.y = -side * Math.PI / 2;
+    g.rotation.y = (-side * Math.PI) / 2;
     s.add(g);
     const brass = new THREE.MeshStandardMaterial({ color: 0xa7874a, metalness: 0.9, roughness: 0.3 });
-    const doorMat = new THREE.MeshStandardMaterial({ color: side < 0 ? 0x34505e : 0x4c4438, metalness: 0.7, roughness: 0.4 });
+    const doorMat = new THREE.MeshStandardMaterial({
+      color: side < 0 ? 0x34505e : 0x4c4438,
+      metalness: 0.7,
+      roughness: 0.4,
+    });
     const frame = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.13, 14, 48), brass);
     frame.userData.heat = 0.12;
     g.add(frame);
     // Tunnel behind the hatch: blue sea on the outer side, warm station on the inner side.
     const tunnel = new THREE.Mesh(
       new THREE.CylinderGeometry(0.95, 0.95, 3, 24, 1, true),
-      new THREE.MeshStandardMaterial({ color: side < 0 ? 0x0c3550 : 0x5a4022, side: THREE.BackSide, emissive: side < 0 ? 0x05253a : 0x3a2408, roughness: 0.8 }),
+      new THREE.MeshStandardMaterial({
+        color: side < 0 ? 0x0c3550 : 0x5a4022,
+        side: THREE.BackSide,
+        emissive: side < 0 ? 0x05253a : 0x3a2408,
+        roughness: 0.8,
+      }),
     );
     tunnel.rotation.x = Math.PI / 2;
     tunnel.position.z = -1.5;
     tunnel.userData.heat = side < 0 ? 0.04 : 0.3;
     g.add(tunnel);
-    const end = new THREE.Mesh(new THREE.CircleGeometry(0.95, 24), new THREE.MeshBasicMaterial({ color: side < 0 ? 0x0a4f7a : 0xffc070 }));
+    const end = new THREE.Mesh(
+      new THREE.CircleGeometry(0.95, 24),
+      new THREE.MeshBasicMaterial({ color: side < 0 ? 0x0a4f7a : 0xffc070 }),
+    );
     end.position.z = -2.9;
     g.add(end);
     // Door on a hinge.
@@ -485,11 +624,13 @@ export class World {
     return g;
   }
 
-  // ------------------------------------------------------------ quality & size
+  // quality & size
   setQuality(q: 'high' | 'low', notify = true): void {
     this.quality = q;
     const mobile = matchMedia('(pointer: coarse)').matches;
-    this.renderer.setPixelRatio(q === 'high' ? Math.min(devicePixelRatio, mobile ? 1.5 : 1.75) : Math.min(devicePixelRatio, 1));
+    this.renderer.setPixelRatio(
+      q === 'high' ? Math.min(devicePixelRatio, mobile ? 1.5 : 1.75) : Math.min(devicePixelRatio, 1),
+    );
     this.renderer.shadowMap.enabled = q === 'high';
     this.key.castShadow = q === 'high';
     this.bloom.enabled = true;
@@ -516,7 +657,7 @@ export class World {
     this.camera.updateProjectionMatrix();
   }
 
-  // ------------------------------------------------------------ director API
+  // director API
   setCamera(k: CamKey): void {
     this.camKey = k;
   }
@@ -664,7 +805,17 @@ export class World {
 
   private addRing(from: number, to: number, dur: number, delay: number, floor: boolean): void {
     const geo = floor ? new THREE.RingGeometry(0.96, 1, 64) : new THREE.TorusGeometry(1, 0.012, 6, 64);
-    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x4dfcff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+    const mesh = new THREE.Mesh(
+      geo,
+      new THREE.MeshBasicMaterial({
+        color: 0x4dfcff,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+      }),
+    );
     if (floor) {
       mesh.rotation.x = -Math.PI / 2;
       mesh.position.set(0, 0.03, 0);
@@ -723,7 +874,7 @@ export class World {
     return { x: r.left + ((v.x + 1) / 2) * r.width, y: r.top + ((1 - v.y) / 2) * r.height };
   }
 
-  // ------------------------------------------------------------ frame
+  // frame
   render(): void {
     const dt = Math.min(0.05, this.clock.getDelta());
     this.t += dt;
@@ -732,7 +883,9 @@ export class World {
 
     // Camera: smooth glide towards the preset, with a slow breathing sway and shake.
     let key = this.camKey;
-    if (key === 'menu') key = this.camera.aspect < 0.9 ? 'menuTall' : document.documentElement.dir === 'rtl' ? 'menuRtl' : 'menu';
+    if (key === 'menu')
+      key =
+        this.camera.aspect < 0.9 ? 'menuTall' : document.documentElement.dir === 'rtl' ? 'menuRtl' : 'menu';
     const target = CAM[key];
     const k = 1 - Math.exp(-dt * 2.6);
     this.camPos.lerp(target.p, k);
@@ -807,11 +960,15 @@ export class World {
     let lightK = alarmOn ? 0.35 : 1;
     if (this.blackout) lightK *= Math.sin(t * 13) > 0.97 || Math.sin(t * 2.1) > 0.9 ? 0.05 : 0.22;
     this.key.intensity += (26 * lightK - this.key.intensity) * Math.min(1, dt * 10);
-    this.hemi.intensity += ((this.blackout ? 0.1 : 0.45) * (alarmOn ? 0.6 : 1) - this.hemi.intensity) * Math.min(1, dt * 6);
+    this.hemi.intensity +=
+      ((this.blackout ? 0.1 : 0.45) * (alarmOn ? 0.6 : 1) - this.hemi.intensity) * Math.min(1, dt * 6);
     this.hemi.color.setHex(alarmOn ? 0x8a1a1a : 0x3d8fb0);
-    for (const r of this.rims) r.intensity += ((this.blackout ? 0.6 : r === this.rims[2] ? 1.6 : 4) - r.intensity) * Math.min(1, dt * 6);
+    for (const r of this.rims)
+      r.intensity +=
+        ((this.blackout ? 0.6 : r === this.rims[2] ? 1.6 : 4) - r.intensity) * Math.min(1, dt * 6);
     this.lampLight.intensity += ((this.lamp ? 24 : 0) - this.lampLight.intensity) * Math.min(1, dt * 14);
-    (this.lampCone.material as THREE.ShaderMaterial).uniforms.uStrength.value = (this.lampLight.intensity / 24) * 0.14;
+    (this.lampCone.material as THREE.ShaderMaterial).uniforms.uStrength.value =
+      (this.lampLight.intensity / 24) * 0.14;
 
     // Water.
     this.snow.current.set(0.03, this.drainOpen > 0.3 ? -1.6 : -0.03, 0);

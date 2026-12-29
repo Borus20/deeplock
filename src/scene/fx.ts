@@ -2,7 +2,12 @@ import * as THREE from 'three';
 
 /** Procedural textures and small effect systems. No image files anywhere. */
 
-function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, repeat = 1): THREE.CanvasTexture {
+function canvasTex(
+  w: number,
+  h: number,
+  draw: (g: CanvasRenderingContext2D) => void,
+  repeat = 1,
+): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;
@@ -17,26 +22,31 @@ function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => 
 
 /** Metal floor grating. */
 export function gratingTexture(): THREE.CanvasTexture {
-  return canvasTex(256, 256, (g) => {
-    g.fillStyle = '#1b2329';
-    g.fillRect(0, 0, 256, 256);
-    for (let y = 0; y < 256; y += 32) {
-      for (let x = 0; x < 256; x += 32) {
-        const grd = g.createLinearGradient(x, y, x + 32, y + 32);
-        grd.addColorStop(0, '#3c4851');
-        grd.addColorStop(1, '#232c33');
-        g.fillStyle = grd;
-        g.fillRect(x + 3, y + 3, 26, 26);
-        g.fillStyle = '#0b1014';
-        for (let i = 0; i < 4; i++) g.fillRect(x + 6 + i * 6, y + 7, 3, 18);
+  return canvasTex(
+    256,
+    256,
+    (g) => {
+      g.fillStyle = '#1b2329';
+      g.fillRect(0, 0, 256, 256);
+      for (let y = 0; y < 256; y += 32) {
+        for (let x = 0; x < 256; x += 32) {
+          const grd = g.createLinearGradient(x, y, x + 32, y + 32);
+          grd.addColorStop(0, '#3c4851');
+          grd.addColorStop(1, '#232c33');
+          g.fillStyle = grd;
+          g.fillRect(x + 3, y + 3, 26, 26);
+          g.fillStyle = '#0b1014';
+          for (let i = 0; i < 4; i++) g.fillRect(x + 6 + i * 6, y + 7, 3, 18);
+        }
       }
-    }
-    // Wear and rust.
-    for (let i = 0; i < 900; i++) {
-      g.fillStyle = `rgba(${Math.random() < 0.3 ? '120,70,40' : '200,220,230'},${Math.random() * 0.06})`;
-      g.fillRect(Math.random() * 256, Math.random() * 256, 2 + Math.random() * 6, 1 + Math.random() * 3);
-    }
-  }, 6);
+      // Wear and rust.
+      for (let i = 0; i < 900; i++) {
+        g.fillStyle = `rgba(${Math.random() < 0.3 ? '120,70,40' : '200,220,230'},${Math.random() * 0.06})`;
+        g.fillRect(Math.random() * 256, Math.random() * 256, 2 + Math.random() * 6, 1 + Math.random() * 3);
+      }
+    },
+    6,
+  );
 }
 
 /** Riveted wall panels with a warning stripe. */
@@ -125,7 +135,7 @@ export function spriteTexture(): THREE.CanvasTexture {
   return t;
 }
 
-// ------------------------------------------------------------ marine snow
+// marine snow
 export class Snow {
   readonly points: THREE.Points;
   private pos: Float32Array;
@@ -146,7 +156,12 @@ export class Snow {
     geo.setAttribute('position', new THREE.BufferAttribute(this.pos, 3));
     geo.setAttribute('seed', new THREE.BufferAttribute(this.seed, 1));
     this.material = new THREE.ShaderMaterial({
-      uniforms: { map: { value: sprite }, uTime: { value: 0 }, uColor: { value: new THREE.Color(0x9fdcff) }, uOpacity: { value: 0.55 } },
+      uniforms: {
+        map: { value: sprite },
+        uTime: { value: 0 },
+        uColor: { value: new THREE.Color(0x9fdcff) },
+        uOpacity: { value: 0.55 },
+      },
       vertexShader: /* glsl */ `
         attribute float seed;
         uniform float uTime;
@@ -197,7 +212,7 @@ export class Snow {
   }
 }
 
-// ------------------------------------------------------------ bubbles
+// bubbles
 interface Bubble {
   alive: boolean;
   p: THREE.Vector3;
@@ -247,7 +262,14 @@ export class Bubbles {
     this.mesh.frustumCulled = false;
     this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     for (let i = 0; i < count; i++) {
-      this.list.push({ alive: false, p: new THREE.Vector3(), v: new THREE.Vector3(), size: 0, life: 0, phase: 0 });
+      this.list.push({
+        alive: false,
+        p: new THREE.Vector3(),
+        v: new THREE.Vector3(),
+        size: 0,
+        life: 0,
+        phase: 0,
+      });
       this.m.makeScale(0, 0, 0);
       this.mesh.setMatrixAt(i, this.m);
     }
@@ -257,8 +279,20 @@ export class Bubbles {
     const b = this.list.find((x) => !x.alive);
     if (!b) return;
     b.alive = true;
-    b.p.copy(at).add(new THREE.Vector3((Math.random() - 0.5) * spread, (Math.random() - 0.5) * spread, (Math.random() - 0.5) * spread));
-    b.v.set((Math.random() - 0.5) * 0.1, (sink ? -1 : 1) * (0.45 + Math.random() * 0.35) * speed, (Math.random() - 0.5) * 0.1);
+    b.p
+      .copy(at)
+      .add(
+        new THREE.Vector3(
+          (Math.random() - 0.5) * spread,
+          (Math.random() - 0.5) * spread,
+          (Math.random() - 0.5) * spread,
+        ),
+      );
+    b.v.set(
+      (Math.random() - 0.5) * 0.1,
+      (sink ? -1 : 1) * (0.45 + Math.random() * 0.35) * speed,
+      (Math.random() - 0.5) * 0.1,
+    );
     b.size = 0.012 + Math.random() * 0.03;
     b.life = 0;
     b.phase = Math.random() * 10;
@@ -283,7 +317,7 @@ export class Bubbles {
   }
 }
 
-// ------------------------------------------------------------ caustics on the floor
+// caustics on the floor
 export function causticsMaterial(): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     uniforms: { uTime: { value: 0 }, uStrength: { value: 1 }, uColor: { value: new THREE.Color(0x5fd8ff) } },
@@ -331,7 +365,11 @@ export function causticsMaterial(): THREE.ShaderMaterial {
 /** Soft additive light shaft under a ceiling lamp. */
 export function shaftMaterial(color: number, strength: number): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
-    uniforms: { uTime: { value: 0 }, uColor: { value: new THREE.Color(color) }, uStrength: { value: strength } },
+    uniforms: {
+      uTime: { value: 0 },
+      uColor: { value: new THREE.Color(color) },
+      uStrength: { value: strength },
+    },
     vertexShader: /* glsl */ `
       varying vec2 vUv;
       varying vec3 vN;

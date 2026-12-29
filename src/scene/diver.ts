@@ -39,6 +39,7 @@ const G = {
   brow: new THREE.BoxGeometry(0.05, 0.012, 0.012),
   chestLight: new THREE.BoxGeometry(0.12, 0.05, 0.02),
 };
+
 G.mouth.rotateZ(Math.PI / 2);
 
 const glassMat = new THREE.MeshPhysicalMaterial({
@@ -83,20 +84,49 @@ export class Diver {
   private eyeGlowNow = 0;
   readonly materials: THREE.Material[] = [];
 
-  constructor(readonly look: Look, readonly cold: boolean) {
+  constructor(
+    readonly look: Look,
+    readonly cold: boolean,
+  ) {
     const L = look;
     const suit = L.golden
-      ? new THREE.MeshStandardMaterial({ color: 0xffc84a, metalness: 1, roughness: 0.22, emissive: 0x3a2200, emissiveIntensity: 0.6 })
-      : new THREE.MeshStandardMaterial({ color: SUITS[L.suit % SUITS.length], roughness: 0.62, metalness: 0.05 });
-    const trim = new THREE.MeshStandardMaterial({ color: L.golden ? 0xfff2c4 : TRIMS[L.trim % TRIMS.length], roughness: 0.45, metalness: 0.2 });
+      ? new THREE.MeshStandardMaterial({
+          color: 0xffc84a,
+          metalness: 1,
+          roughness: 0.22,
+          emissive: 0x3a2200,
+          emissiveIntensity: 0.6,
+        })
+      : new THREE.MeshStandardMaterial({
+          color: SUITS[L.suit % SUITS.length],
+          roughness: 0.62,
+          metalness: 0.05,
+        });
+    const trim = new THREE.MeshStandardMaterial({
+      color: L.golden ? 0xfff2c4 : TRIMS[L.trim % TRIMS.length],
+      roughness: 0.45,
+      metalness: 0.2,
+    });
     const skin = new THREE.MeshStandardMaterial({ color: SKINS[L.skin % SKINS.length], roughness: 0.7 });
     const hair = new THREE.MeshStandardMaterial({ color: HAIRS[L.hair % HAIRS.length], roughness: 0.85 });
-    this.eyeMat = new THREE.MeshStandardMaterial({ color: 0x101010, roughness: 0.2, emissive: 0x9dff6a, emissiveIntensity: 0 });
+    this.eyeMat = new THREE.MeshStandardMaterial({
+      color: 0x101010,
+      roughness: 0.2,
+      emissive: 0x9dff6a,
+      emissiveIntensity: 0,
+    });
     this.materials.push(suit, trim, skin, hair, this.eyeMat);
 
     const heatBody = cold ? 0.12 : 0.72;
     const heatHead = cold ? 0.16 : 1;
-    const mesh = (geo: THREE.BufferGeometry, mat: THREE.Material, heat: number, parent: THREE.Object3D, shadow = true): THREE.Mesh => {
+
+    const mesh = (
+      geo: THREE.BufferGeometry,
+      mat: THREE.Material,
+      heat: number,
+      parent: THREE.Object3D,
+      shadow = true,
+    ): THREE.Mesh => {
       const m = new THREE.Mesh(geo, mat);
       m.castShadow = shadow;
       m.userData.heat = heat;
@@ -124,7 +154,13 @@ export class Diver {
     belt.position.y = 0.92;
     belt.rotation.x = Math.PI / 2;
     belt.scale.set(1, 0.85, 1);
-    const chest = mesh(G.chestLight, new THREE.MeshBasicMaterial({ color: L.golden ? 0xfff0a0 : 0x5cf2ff }), 0.5, this.body, false);
+    const chest = mesh(
+      G.chestLight,
+      new THREE.MeshBasicMaterial({ color: L.golden ? 0xfff0a0 : 0x5cf2ff }),
+      0.5,
+      this.body,
+      false,
+    );
     chest.position.set(0.09, 1.33, 0.275);
     chest.rotation.x = -0.12;
 
@@ -137,7 +173,10 @@ export class Diver {
     }
 
     // Arms: pivot at the shoulder.
-    for (const [arm, side] of [[this.armL, -1], [this.armR, 1]] as const) {
+    for (const [arm, side] of [
+      [this.armL, -1],
+      [this.armR, 1],
+    ] as const) {
       arm.position.set(side * 0.4, 1.47, 0);
       this.body.add(arm);
       const pad = mesh(G.pad, trim, heatBody * 0.7, arm);
@@ -150,7 +189,10 @@ export class Diver {
       arm.rotation.z = side * 0.12;
     }
     // Legs: pivot at the hip.
-    for (const [leg, side] of [[this.legL, -1], [this.legR, 1]] as const) {
+    for (const [leg, side] of [
+      [this.legL, -1],
+      [this.legR, 1],
+    ] as const) {
       leg.position.set(side * 0.14, 0.84, 0);
       this.body.add(leg);
       const thigh = mesh(G.thigh, suit, heatBody, leg);
@@ -176,7 +218,13 @@ export class Diver {
       brow.position.set(side * 0.055, 0.07, 0.142);
       brow.rotation.z = side * -0.15;
     }
-    const mouth = mesh(G.mouth, new THREE.MeshStandardMaterial({ color: 0x5a2a26, roughness: 0.8 }), heatHead, this.head, false);
+    const mouth = mesh(
+      G.mouth,
+      new THREE.MeshStandardMaterial({ color: 0x5a2a26, roughness: 0.8 }),
+      heatHead,
+      this.head,
+      false,
+    );
     mouth.position.set(0, -0.06, 0.145);
     if (L.hairStyle > 0) {
       const cap = mesh(G.hairCap, hair, heatHead * 0.9, this.head);
@@ -194,7 +242,12 @@ export class Diver {
     const helmet = new THREE.Group();
     helmet.position.y = 1.78;
     this.body.add(helmet);
-    const collar = mesh(G.collar, L.golden ? brassMat : L.helmet === 1 ? brassMat : steelMat, cold ? 0.1 : 0.4, helmet);
+    const collar = mesh(
+      G.collar,
+      L.golden ? brassMat : L.helmet === 1 ? brassMat : steelMat,
+      cold ? 0.1 : 0.4,
+      helmet,
+    );
     collar.position.y = -0.24;
     collar.rotation.x = Math.PI / 2;
     if (L.helmet === 2) {
@@ -234,7 +287,13 @@ export class Diver {
     return this.head.getWorldPosition(out);
   }
 
-  walkTo(x: number, z: number, speed: number, state: 'walkIn' | 'walkOut', onArrive: (() => void) | null = null): void {
+  walkTo(
+    x: number,
+    z: number,
+    speed: number,
+    state: 'walkIn' | 'walkOut',
+    onArrive: (() => void) | null = null,
+  ): void {
     this.target.set(x, 0, z);
     this.speed = speed;
     this.onArrive = onArrive;
@@ -324,7 +383,8 @@ export class Diver {
     this.legL.rotation.x += (swing * 0.55 - this.legL.rotation.x) * k;
     this.legR.rotation.x += (-swing * 0.55 - this.legR.rotation.x) * k;
     this.armL.rotation.x += (-swing * 0.45 - this.armL.rotation.x) * k;
-    this.armR.rotation.x += (swing * 0.45 + (moving ? 0 : Math.sin(this.t * 0.7) * 0.05) - this.armR.rotation.x) * k;
+    this.armR.rotation.x +=
+      (swing * 0.45 + (moving ? 0 : Math.sin(this.t * 0.7) * 0.05) - this.armR.rotation.x) * k;
     // Weightless bob: divers float a little even when standing.
     const bob = moving ? Math.abs(Math.cos(this.walkPhase)) * 0.06 : Math.sin(this.t * 1.3) * 0.025 + 0.02;
     g.position.y += (bob - g.position.y) * Math.min(1, dt * 8);

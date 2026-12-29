@@ -33,20 +33,146 @@ interface Track {
 const MENU: Track = {
   bpm: 64,
   chords: [
-    [53, 56, 60, 63], [49, 53, 56, 60], [56, 60, 63, 67], [51, 55, 58, 62],
-    [53, 56, 60, 65], [49, 53, 56, 61], [48, 51, 55, 58], [48, 52, 55, 58],
+    [53, 56, 60, 63],
+    [49, 53, 56, 60],
+    [56, 60, 63, 67],
+    [51, 55, 58, 62],
+    [53, 56, 60, 65],
+    [49, 53, 56, 61],
+    [48, 51, 55, 58],
+    [48, 52, 55, 58],
   ],
   bass: [41, 37, 44, 39, 41, 37, 36, 36],
   bassRhythm: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   lead: [
-    72, _, _, _, 75, _, _, _,    _, _, _, _, _, _, _, _,
-    73, _, _, _, 68, _, _, _,    _, _, _, _, _, _, _, _,
-    75, _, _, _, 79, _, 77, _,   _, _, _, _, _, _, _, _,
-    74, _, _, _, _, _, _, _,     _, _, _, _, _, _, _, _,
-    77, _, _, _, 80, _, _, _,    _, _, _, _, _, _, _, _,
-    80, _, _, _, 77, _, 73, _,   _, _, _, _, _, _, _, _,
-    75, _, _, _, 70, _, _, _,    _, _, _, _, _, _, _, _,
-    72, _, _, _, _, _, _, _,     _, _, _, _, _, _, _, _,
+    72,
+    _,
+    _,
+    _,
+    75,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    73,
+    _,
+    _,
+    _,
+    68,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    75,
+    _,
+    _,
+    _,
+    79,
+    _,
+    77,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    74,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    77,
+    _,
+    _,
+    _,
+    80,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    80,
+    _,
+    _,
+    _,
+    77,
+    _,
+    73,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    75,
+    _,
+    _,
+    _,
+    70,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    72,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
   ],
   arp: [0, -1, -1, -1, 2, -1, -1, -1, 1, -1, -1, -1, 3, -1, -1, -1],
   kick: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -64,16 +190,82 @@ const MENU: Track = {
 const SHIFT: Track = {
   bpm: 70,
   chords: [
-    [50, 53, 57, 60], [51, 55, 58, 62], [50, 53, 57, 60], [48, 52, 55, 58],
-    [46, 50, 53, 57], [51, 55, 58, 62], [45, 49, 52, 57], [45, 49, 52, 55],
+    [50, 53, 57, 60],
+    [51, 55, 58, 62],
+    [50, 53, 57, 60],
+    [48, 52, 55, 58],
+    [46, 50, 53, 57],
+    [51, 55, 58, 62],
+    [45, 49, 52, 57],
+    [45, 49, 52, 55],
   ],
   bass: [38, 39, 38, 36, 34, 39, 33, 33],
   bassRhythm: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
   lead: [
-    74, _, _, _, _, _, _, _,     _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _,      _, _, _, _, _, _, _, _,
-    77, _, _, _, _, _, 76, _,    _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _,      _, _, _, _, _, _, _, _,
+    74,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    77,
+    _,
+    _,
+    _,
+    _,
+    _,
+    76,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
   ],
   arp: [0, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1],
   kick: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -115,7 +307,9 @@ class Sound {
   /** Must be called from a user gesture (browsers block audio before that). */
   unlock(): void {
     if (!this.ctx) {
-      const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AC =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!AC) return;
       const ctx = new AC();
       this.ctx = ctx;
@@ -189,7 +383,7 @@ class Sound {
     return buf;
   }
 
-  // ------------------------------------------------------------ music
+  // music
   playMusic(name: 'menu' | 'shift' | 'none'): void {
     if (name === this.trackName) return;
     this.trackName = name;
@@ -219,7 +413,8 @@ class Sound {
     if (s === 0) this.pad(chord, t, sx * 16, tr.padLevel, tr.cutoff, tr.padWave);
     if (tr.bassRhythm[s]) this.bass(tr.bass[bar], t, sx * tr.bassLen, tr.bassLevel, tr.cutoff);
     const a = tr.arp[s];
-    if (a >= 0 && (tr === MENU || busy > 0.25 || s % 4 === 0)) this.pluck(chord[a % chord.length] + 12, t, sx * 1.5, tr.arpLevel);
+    if (a >= 0 && (tr === MENU || busy > 0.25 || s % 4 === 0))
+      this.pluck(chord[a % chord.length] + 12, t, sx * 1.5, tr.arpLevel);
     if (s % 2 === 0) {
       const leadIdx = Math.floor(step / 2) % tr.lead.length;
       const n = tr.lead[leadIdx];
@@ -230,7 +425,14 @@ class Sound {
     if (hv && (tr === MENU || busy > 0.45)) this.hat(t, hv * 0.05);
   }
 
-  private pad(notes: number[], t: number, dur: number, level: number, cutoff: number, wave: OscillatorType): void {
+  private pad(
+    notes: number[],
+    t: number,
+    dur: number,
+    level: number,
+    cutoff: number,
+    wave: OscillatorType,
+  ): void {
     const ctx = this.ctx!;
     const f = ctx.createBiquadFilter();
     f.type = 'lowpass';
@@ -359,7 +561,7 @@ class Sound {
     s.stop(t + 0.06);
   }
 
-  // ------------------------------------------------------------ ambience
+  // ambience
   startAmbience(): void {
     const ctx = this.ctx;
     if (!ctx || this.ambRumble) return;
@@ -388,10 +590,12 @@ class Sound {
     src.start();
     lfo.start();
     this.ambRumble = src;
+
     const loop = (): void => {
       this.ambientEvent();
       this.ambTimer = window.setTimeout(loop, 5000 + Math.random() * 9000);
     };
+
     this.ambTimer = window.setTimeout(loop, 3000);
   }
 
@@ -464,8 +668,12 @@ class Sound {
     o.stop(t + 0.1);
   }
 
-  // ------------------------------------------------------------ effects
-  private tone(freq: number, dur: number, opts: { type?: OscillatorType; level?: number; slide?: number; delay?: number; wet?: boolean } = {}): void {
+  // effects
+  private tone(
+    freq: number,
+    dur: number,
+    opts: { type?: OscillatorType; level?: number; slide?: number; delay?: number; wet?: boolean } = {},
+  ): void {
     const ctx = this.ctx;
     if (!ctx) return;
     const t = ctx.currentTime + (opts.delay ?? 0);
@@ -485,7 +693,14 @@ class Sound {
     o.stop(t + dur + 0.05);
   }
 
-  private hiss(dur: number, level: number, from = 3000, to = 400, delay = 0, type: BiquadFilterType = 'bandpass'): void {
+  private hiss(
+    dur: number,
+    level: number,
+    from = 3000,
+    to = 400,
+    delay = 0,
+    type: BiquadFilterType = 'bandpass',
+  ): void {
     const ctx = this.ctx;
     if (!ctx) return;
     const t = ctx.currentTime + delay;
@@ -511,40 +726,50 @@ class Sound {
   click(): void {
     this.tone(1100, 0.04, { type: 'triangle', level: 0.08 });
   }
+
   hover(): void {
     this.tone(1800, 0.025, { level: 0.025 });
   }
+
   hatch(): void {
     this.tone(90, 0.35, { slide: 40, level: 0.4 });
     this.tone(420, 0.12, { type: 'square', level: 0.05, slide: 300 });
     this.hiss(0.9, 0.12, 5000, 600, 0.08);
   }
+
   flood(): void {
     this.hiss(1.4, 0.2, 400, 2500, 0, 'lowpass');
     for (let i = 0; i < 8; i++) if (this.ctx) this.blip(this.ctx.currentTime + 0.2 + i * 0.09, 0.03);
   }
+
   ping(): void {
     this.tone(1480, 1.2, { level: 0.22, wet: true });
     this.tone(2960, 0.4, { level: 0.04 });
   }
+
   echoBack(delay: number): void {
     this.tone(1320, 0.8, { level: 0.1, wet: true, delay });
   }
+
   lamp(on: boolean): void {
     this.tone(on ? 2200 : 1400, 0.03, { type: 'square', level: 0.05 });
     if (on) this.tone(120, 0.25, { type: 'sawtooth', level: 0.03 });
   }
+
   thermal(on: boolean): void {
     this.tone(on ? 200 : 900, 0.35, { type: 'square', level: 0.04, slide: on ? 900 : 200 });
   }
+
   admit(): void {
     this.tone(659, 0.18, { type: 'triangle', level: 0.16 });
     this.tone(988, 0.35, { type: 'triangle', level: 0.14, delay: 0.09, wet: true });
   }
+
   deny(): void {
     this.tone(220, 0.14, { type: 'square', level: 0.07 });
     this.tone(165, 0.22, { type: 'square', level: 0.07, delay: 0.12 });
   }
+
   purge(): void {
     for (let i = 0; i < 3; i++) {
       this.tone(760, 0.16, { type: 'square', level: 0.06, delay: i * 0.3 });
@@ -554,52 +779,82 @@ class Sound {
     this.tone(55, 1.4, { slide: 30, level: 0.35, delay: 0.35 });
     this.duck(2.5);
   }
+
   /** Money: the pitch rises with the combo, so a streak literally sounds better. */
   coin(combo: number): void {
     const base = 880 * Math.pow(2, Math.min(combo, 12) / 24);
     this.tone(base, 0.08, { type: 'triangle', level: 0.1 });
     this.tone(base * 1.5, 0.18, { type: 'triangle', level: 0.08, delay: 0.06, wet: true });
   }
+
   comboUp(level: number): void {
     const notes = [0, 4, 7, 12, 16];
-    notes.forEach((n, i) => this.tone(mtof(72 + level * 2 + n), 0.15, { type: 'triangle', level: 0.06, delay: i * 0.045, wet: true }));
+    notes.forEach((n, i) =>
+      this.tone(mtof(72 + level * 2 + n), 0.15, {
+        type: 'triangle',
+        level: 0.06,
+        delay: i * 0.045,
+        wet: true,
+      }),
+    );
   }
+
   golden(): void {
-    [0, 7, 12, 16, 19, 24].forEach((n, i) => this.tone(mtof(79 + n), 0.3, { level: 0.06, delay: i * 0.06, wet: true }));
+    [0, 7, 12, 16, 19, 24].forEach((n, i) =>
+      this.tone(mtof(79 + n), 0.3, { level: 0.06, delay: i * 0.06, wet: true }),
+    );
   }
+
   mistake(): void {
     this.tone(110, 0.5, { type: 'sawtooth', level: 0.12, slide: 60 });
     this.tone(117, 0.5, { type: 'sawtooth', level: 0.1, slide: 62 });
     this.hiss(0.3, 0.12, 6000, 2000, 0, 'highpass');
   }
+
   scare(): void {
     const ctx = this.ctx;
     if (!ctx) return;
     this.duck(3);
-    [0, 1, 6, 11].forEach((n) => this.tone(mtof(45 + n), 1.6, { type: 'sawtooth', level: 0.12, slide: mtof(40 + n), wet: true }));
+    [0, 1, 6, 11].forEach((n) =>
+      this.tone(mtof(45 + n), 1.6, { type: 'sawtooth', level: 0.12, slide: mtof(40 + n), wet: true }),
+    );
     this.hiss(1.2, 0.4, 8000, 300);
     this.tone(40, 1.2, { level: 0.5, slide: 25 });
   }
+
   record(): void {
-    [0, 4, 7, 12, 7, 12, 16, 19].forEach((n, i) => this.tone(mtof(67 + n), 0.25, { type: 'triangle', level: 0.09, delay: i * 0.09, wet: true }));
+    [0, 4, 7, 12, 7, 12, 16, 19].forEach((n, i) =>
+      this.tone(mtof(67 + n), 0.25, { type: 'triangle', level: 0.09, delay: i * 0.09, wet: true }),
+    );
   }
+
   unlock2(): void {
-    [0, 5, 9, 14].forEach((n, i) => this.tone(mtof(74 + n), 0.5, { level: 0.06, delay: i * 0.08, wet: true }));
+    [0, 5, 9, 14].forEach((n, i) =>
+      this.tone(mtof(74 + n), 0.5, { level: 0.06, delay: i * 0.08, wet: true }),
+    );
     this.hiss(0.8, 0.04, 2000, 9000, 0, 'highpass');
   }
+
   heartbeat(): void {
     this.tone(60, 0.12, { level: 0.25, slide: 40 });
     this.tone(55, 0.12, { level: 0.18, slide: 38, delay: 0.16 });
   }
+
   tick(): void {
     this.tone(2400, 0.02, { type: 'square', level: 0.02 });
   }
+
   shiftEnd(): void {
-    [0, 7, 12, 19].forEach((n, i) => this.tone(mtof(62 + n), 0.6, { type: 'triangle', level: 0.08, delay: i * 0.12, wet: true }));
+    [0, 7, 12, 19].forEach((n, i) =>
+      this.tone(mtof(62 + n), 0.6, { type: 'triangle', level: 0.08, delay: i * 0.12, wet: true }),
+    );
   }
+
   gameOver(): void {
     this.duck(4);
-    [12, 7, 3, 0].forEach((n, i) => this.tone(mtof(50 + n), 0.7, { type: 'sawtooth', level: 0.06, delay: i * 0.22, wet: true }));
+    [12, 7, 3, 0].forEach((n, i) =>
+      this.tone(mtof(50 + n), 0.7, { type: 'sawtooth', level: 0.06, delay: i * 0.22, wet: true }),
+    );
     this.hiss(2.5, 0.25, 200, 2000, 0.2, 'lowpass');
   }
 

@@ -19,7 +19,7 @@
 --   To review:      select * from dl_scores where flagged order by score desc;
 --   To approve one: update dl_scores set flagged = false where id = <id>;
 
--- ---------------------------------------------------------------- game constants (keep in sync)
+-- game constants (keep in sync)
 -- src/game/data.ts  shiftSeconds = 75 + min(shift, 12) * 4; a current surge makes a shift 0.7x as long.
 --                   GAP_SECONDS = 1.2 between divers + CYCLE_SECONDS = 1.6 while the lock cycles,
 --                   so a new diver can be judged at most every 2.8 s (2.5 here, as a margin).
@@ -52,7 +52,7 @@ language sql immutable as $$ select coalesce(sum(dl_shift_seconds(n)), 0) from g
 create or replace function public.dl_max_between(a int, b int) returns numeric
 language sql immutable as $$ select coalesce(sum(dl_max_shift(n)), 0) from generate_series(a + 1, b) n $$;
 
--- ---------------------------------------------------------------- tables
+-- tables
 create table if not exists public.dl_runs (
   id          uuid        primary key default gen_random_uuid(),
   client_id   text        not null check (char_length(client_id) between 8 and 64),
@@ -86,7 +86,7 @@ create index if not exists dl_scores_week_idx on public.dl_scores (created_at de
 create index if not exists dl_scores_score_idx on public.dl_scores (score desc);
 create index if not exists dl_scores_country_idx on public.dl_scores (country, score desc);
 
--- ---------------------------------------------------------------- access rules
+-- access rules
 alter table public.dl_runs enable row level security;   -- no policies: the browser can't touch runs at all
 alter table public.dl_scores enable row level security;
 
@@ -98,7 +98,7 @@ revoke all on public.dl_scores from anon, authenticated;
 grant select (id, name, score, shift, client_id, created_at, country) on public.dl_scores to anon, authenticated;
 grant select on public.dl_scores to service_role; -- for the backup job
 
--- ---------------------------------------------------------------- helpers
+-- helpers
 create or replace function public.dl_ip_hash() returns text
 language sql stable as $$
   select md5(coalesce(split_part(current_setting('request.headers', true)::json ->> 'x-forwarded-for', ',', 1), '')
@@ -119,7 +119,7 @@ begin
   return null;
 end $$;
 
--- ---------------------------------------------------------------- 1. start a run
+-- 1. start a run
 create or replace function public.dl_start_run(p_client text) returns uuid
 language plpgsql security definer set search_path = public as $$
 declare
@@ -138,7 +138,7 @@ begin
   return v_id;
 end $$;
 
--- ---------------------------------------------------------------- 2. after every shift
+-- 2. after every shift
 create or replace function public.dl_checkpoint_run(p_run uuid, p_shift int, p_score int) returns void
 language plpgsql security definer set search_path = public as $$
 declare
@@ -164,7 +164,7 @@ begin
    where id = p_run;
 end $$;
 
--- ---------------------------------------------------------------- 3. game over
+-- 3. game over
 -- p_stats: {"decisions": int, "rt": [reaction times in ms], "untrusted": int, "webdriver": bool}
 -- Returns {"status": "ok" | "review", "country": "RU" | null}.
 create or replace function public.dl_submit_score(p_run uuid, p_name text, p_score int, p_shift int, p_stats jsonb,

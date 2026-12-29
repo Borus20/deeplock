@@ -218,30 +218,38 @@ export const id: Dict = {
   lb_you: 'kamu',
 
   g_goal_t: 'Tugas',
-  g_goal: 'Kamu menjaga airlock malam Stasiun Marrow, 3400 m di bawah laut. Penyelam datang satu per satu. Periksa masing-masing, lalu izinkan, tolak, atau buang sebelum udaranya habis. Satu sif berlangsung dari 00:00 sampai 06:00.',
+  g_goal:
+    'Kamu menjaga airlock malam Stasiun Marrow, 3400 m di bawah laut. Penyelam datang satu per satu. Periksa masing-masing, lalu izinkan, tolak, atau buang sebelum udaranya habis. Satu sif berlangsung dari 00:00 sampai 06:00.',
   g_controls_t: 'Kontrol',
-  g_controls: 'Klik atau ketuk tombol. Di ponsel, ganti panel bawah antara Tanda, Daftar, Catatan, dan Aturan.',
+  g_controls:
+    'Klik atau ketuk tombol. Di ponsel, ganti panel bawah antara Tanda, Daftar, Catatan, dan Aturan.',
   g_actions_t: 'Keputusan',
   g_admit: 'Izinkan: dokumen lolos semua aturan dan tak ada tanda Driftborn.',
   g_deny: 'Tolak: manusia yang dokumennya melanggar aturan.',
   g_purge: 'Buang: banjiri airlock dan keluarkan Driftborn. Jangan pernah manusia.',
   g_rules_t: 'Pemeriksaan',
   g_tells_t: 'Tanda Driftborn',
-  g_tells: 'Driftborn meniru orang sungguhan dengan sempurna, jadi dokumennya selalu lolos. Masing-masing menunjukkan tepat satu tanda.',
+  g_tells:
+    'Driftborn meniru orang sungguhan dengan sempurna, jadi dokumennya selalu lolos. Masing-masing menunjukkan tepat satu tanda.',
   g_pay_t: 'Bayaran',
   g_base: 'Bayaran dasar',
   g_golden: 'Kurir mutiara (baju emas), diizinkan dengan benar: tip +{x}×.',
-  g_combo: 'Kombo: tiap {step} keputusan benar berturut-turut menambah ×{bonus}, hingga ×{max}. Kesalahan apa pun mereset.',
+  g_combo:
+    'Kombo: tiap {step} keputusan benar berturut-turut menambah ×{bonus}, hingga ×{max}. Kesalahan apa pun mereset.',
   g_speed: 'Kecepatan: memutuskan lebih awal menambah hingga +{pct}%.',
   g_mistakes_t: 'Kesalahan',
-  g_strike: 'Menghabiskan satu segel: mengizinkan dokumen buruk, menolak dokumen baik, membuang manusia, membiarkan Driftborn masuk.',
-  g_soft: 'Memutus kombo tapi tidak menghabiskan segel: menolak Driftborn (ia kembali nanti) dan membiarkan udara penyelam habis.',
-  g_seals: 'Kamu punya {n} segel lambung. Hilang semua, permainan berakhir. Sif tanpa kesalahan memperbaiki satu.',
+  g_strike:
+    'Menghabiskan satu segel: mengizinkan dokumen buruk, menolak dokumen baik, membuang manusia, membiarkan Driftborn masuk.',
+  g_soft:
+    'Memutus kombo tapi tidak menghabiskan segel: menolak Driftborn (ia kembali nanti) dan membiarkan udara penyelam habis.',
+  g_seals:
+    'Kamu punya {n} segel lambung. Hilang semua, permainan berakhir. Sif tanpa kesalahan memperbaiki satu.',
   g_shop_t: 'Loker perbekalan',
   g_events_t: 'Sif tanpa akhir',
   g_events: 'Mulai sif {n} tak ada akhir, dan satu sif bisa membawa peristiwa:',
   g_daily_t: 'Selam harian',
-  g_daily: 'Satu sif panjang dengan semua aturan, sama untuk semua orang hari ini. Bagikan kartu hasilmu dan jaga rentetanmu.',
+  g_daily:
+    'Satu sif panjang dengan semua aturan, sama untuk semua orang hari ini. Bagikan kartu hasilmu dan jaga rentetanmu.',
   from_shift: 'sif {n}',
 
   l_h1: 'Perjalanan jauh. Boleh masuk?',

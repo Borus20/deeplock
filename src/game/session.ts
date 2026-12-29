@@ -1,8 +1,29 @@
 import {
-  BANNABLE, COMBO, CYCLE_SECONDS, GAP_SECONDS, GOLDEN_TIP, MAX_SEALS, SPEED_BONUS, dailyConfig, noBoosts, shiftConfig,
-  type Boosts, type Item, type ShiftConfig,
+  BANNABLE,
+  COMBO,
+  CYCLE_SECONDS,
+  GAP_SECONDS,
+  GOLDEN_TIP,
+  MAX_SEALS,
+  SPEED_BONUS,
+  dailyConfig,
+  noBoosts,
+  shiftConfig,
+  type Boosts,
+  type Item,
+  type ShiftConfig,
 } from './data';
-import { judge, makeManifest, makeVisitor, type Action, type GenState, type LogEntry, type ManifestEntry, type Verdict, type Visitor } from './visitor';
+import {
+  judge,
+  makeManifest,
+  makeVisitor,
+  type Action,
+  type GenState,
+  type LogEntry,
+  type ManifestEntry,
+  type Verdict,
+  type Visitor,
+} from './visitor';
 import { Rng } from './rng';
 
 export type Mode = 'endless' | 'daily';
@@ -40,7 +61,10 @@ export class Run {
   emojis: string[] = [];
   current: Shift | null = null;
 
-  constructor(readonly mode: Mode, readonly seed: number) {
+  constructor(
+    readonly mode: Mode,
+    readonly seed: number,
+  ) {
     this.rng = new Rng(seed);
     this.bannedOrder = this.rng.shuffle([...BANNABLE]);
   }
@@ -56,7 +80,10 @@ export class Run {
 
   startShift(): Shift {
     this.shift++;
-    const cfg = this.mode === 'daily' ? dailyConfig(this.rng, this.bannedOrder) : shiftConfig(this.shift, this.rng, this.boosts, this.bannedOrder);
+    const cfg =
+      this.mode === 'daily'
+        ? dailyConfig(this.rng, this.bannedOrder)
+        : shiftConfig(this.shift, this.rng, this.boosts, this.bannedOrder);
     this.boosts = noBoosts();
     this.current = new Shift(this, cfg);
     return this.current;
@@ -95,7 +122,14 @@ export class Run {
     this.cash += total;
     sh.stats.earned += total;
     this.emojis.push(verdict.emoji);
-    const out: LogEntry['out'] = action === 'admit' || (action === 'timeout' && v.drift) ? 'in' : action === 'purge' ? 'purged' : action === 'deny' ? 'out' : 'gone';
+    const out: LogEntry['out'] =
+      action === 'admit' || (action === 'timeout' && v.drift)
+        ? 'in'
+        : action === 'purge'
+          ? 'purged'
+          : action === 'deny'
+            ? 'out'
+            : 'gone';
     sh.gen.log.push({ name: v.name, out });
     sh.endVisitor();
     return { verdict, pay, tip, comboMul: mul, speed };
@@ -107,7 +141,15 @@ export function comboMul(combo: number): number {
 }
 
 export class Shift {
-  readonly stats: ShiftStats = { processed: 0, correct: 0, mistakes: 0, earned: 0, bestCombo: 0, purged: 0, golden: 0 };
+  readonly stats: ShiftStats = {
+    processed: 0,
+    correct: 0,
+    mistakes: 0,
+    earned: 0,
+    bestCombo: 0,
+    purged: 0,
+    golden: 0,
+  };
   readonly gen: GenState;
   elapsed = 0;
   visitor: Visitor | null = null;
@@ -117,7 +159,10 @@ export class Shift {
   private gap = 0.8;
   count = 0;
 
-  constructor(readonly run: Run, readonly cfg: ShiftConfig) {
+  constructor(
+    readonly run: Run,
+    readonly cfg: ShiftConfig,
+  ) {
     const size = Math.round(cfg.seconds / 5) + 5;
     this.gen = { manifest: makeManifest(size, run.rng), used: new Set(), log: [], returning: 0, nextId: 1 };
   }

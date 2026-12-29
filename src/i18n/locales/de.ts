@@ -133,7 +133,8 @@ export const de: Dict = {
   m_8: 'Sie atmen nicht. Die Blasen sind geliehen. Sie sinken.',
   m_9: 'Wir haben eine Wärmebildkamera eingebaut. Sie sind so kalt wie das Wasser.',
   m_10: 'Der Pulsmonitor läuft. Ihre Herzen schlagen kaum. Unter 40 ist kein Herz.',
-  m_endless: 'Das ist alles, was ich weiß. Ab jetzt gibt es nur dich, die Schleuse und die Dunkelheit. Bleib wach.',
+  m_endless:
+    'Das ist alles, was ich weiß. Ab jetzt gibt es nur dich, die Schleuse und die Dunkelheit. Bleib wach.',
   chief: '— Vos, Stationsleiter',
 
   new_rule: 'Neue Regel',
@@ -151,7 +152,8 @@ export const de: Dict = {
   e_sub: 'Falsches U-Boot: {sub} passt nicht zur Liste.',
   e_deco: 'Nur {deco} Min. Dekompression aus {depth} m. Nötig waren {need}.',
   e_cargo: 'Verbotene Fracht: {item}.',
-  e_deny_drift: 'Es ist ins Dunkel entwischt und versucht es heute Nacht noch einmal. Du hättest es spülen müssen.',
+  e_deny_drift:
+    'Es ist ins Dunkel entwischt und versucht es heute Nacht noch einmal. Du hättest es spülen müssen.',
   e_admit_drift: 'Du hast einen Tiefgeborenen hereingelassen.',
   e_timeout_drift: 'Es braucht keine Luft. Es hat die Luke aufgebrochen.',
   e_purge_human: 'Du hast einen Menschen hinausgespült.',
@@ -218,30 +220,38 @@ export const de: Dict = {
   lb_you: 'du',
 
   g_goal_t: 'Der Job',
-  g_goal: 'Du betreust die Nachtschleuse der Station Marrow, 3400 m unter dem Meer. Taucher kommen einzeln an. Prüfe jeden und lass ihn dann ein, weise ihn ab oder spül ihn hinaus, bevor seine Luft ausgeht. Eine Schicht dauert von 00:00 bis 06:00.',
+  g_goal:
+    'Du betreust die Nachtschleuse der Station Marrow, 3400 m unter dem Meer. Taucher kommen einzeln an. Prüfe jeden und lass ihn dann ein, weise ihn ab oder spül ihn hinaus, bevor seine Luft ausgeht. Eine Schicht dauert von 00:00 bis 06:00.',
   g_controls_t: 'Steuerung',
-  g_controls: 'Klicke oder tippe auf die Knöpfe. Am Handy wechselst du das untere Feld zwischen Marke, Liste, Logbuch und Regeln.',
+  g_controls:
+    'Klicke oder tippe auf die Knöpfe. Am Handy wechselst du das untere Feld zwischen Marke, Liste, Logbuch und Regeln.',
   g_actions_t: 'Entscheidungen',
   g_admit: 'Einlassen: Die Papiere erfüllen jede Regel, und es gibt kein Zeichen.',
   g_deny: 'Abweisen: ein Mensch, dessen Papiere gegen eine Regel verstoßen.',
   g_purge: 'Spülen: die Schleuse fluten und einen Tiefgeborenen hinausspülen. Niemals einen Menschen.',
   g_rules_t: 'Prüfungen',
   g_tells_t: 'Zeichen der Tiefgeborenen',
-  g_tells: 'Ein Tiefgeborener kopiert einen echten Menschen perfekt, seine Papiere stimmen also immer. Jeder zeigt genau ein Zeichen.',
+  g_tells:
+    'Ein Tiefgeborener kopiert einen echten Menschen perfekt, seine Papiere stimmen also immer. Jeder zeigt genau ein Zeichen.',
   g_pay_t: 'Bezahlung',
   g_base: 'Grundlohn',
   g_golden: 'Perlenkurier (goldener Anzug), richtig eingelassen: +{x}× Trinkgeld.',
-  g_combo: 'Combo: alle {step} richtigen Entscheidungen in Folge +×{bonus}, bis ×{max}. Jeder Fehler setzt sie zurück.',
+  g_combo:
+    'Combo: alle {step} richtigen Entscheidungen in Folge +×{bonus}, bis ×{max}. Jeder Fehler setzt sie zurück.',
   g_speed: 'Tempo: Frühes Entscheiden bringt bis zu +{pct} %.',
   g_mistakes_t: 'Fehler',
-  g_strike: 'Kosten eine Dichtung: schlechte Papiere einlassen, gute abweisen, einen Menschen spülen, einen Tiefgeborenen einlassen.',
-  g_soft: 'Brechen die Combo, kosten aber keine Dichtung: einen Tiefgeborenen abweisen (er kommt wieder) und einem Taucher die Luft ausgehen lassen.',
-  g_seals: 'Du hast {n} Rumpfdichtungen. Sind alle weg, endet der Lauf. Eine fehlerfreie Schicht repariert eine.',
+  g_strike:
+    'Kosten eine Dichtung: schlechte Papiere einlassen, gute abweisen, einen Menschen spülen, einen Tiefgeborenen einlassen.',
+  g_soft:
+    'Brechen die Combo, kosten aber keine Dichtung: einen Tiefgeborenen abweisen (er kommt wieder) und einem Taucher die Luft ausgehen lassen.',
+  g_seals:
+    'Du hast {n} Rumpfdichtungen. Sind alle weg, endet der Lauf. Eine fehlerfreie Schicht repariert eine.',
   g_shop_t: 'Vorratsraum',
   g_events_t: 'Endlose Schichten',
   g_events: 'Ab Schicht {n} gibt es kein Ende, und eine Schicht kann ein Ereignis bringen:',
   g_daily_t: 'Tagestauchgang',
-  g_daily: 'Eine lange Schicht mit allen Regeln, heute für alle gleich. Teile deine Ergebniskarte und halte deine Serie.',
+  g_daily:
+    'Eine lange Schicht mit allen Regeln, heute für alle gleich. Teile deine Ergebniskarte und halte deine Serie.',
   from_shift: 'Schicht {n}',
 
   l_h1: 'Lange Fahrt. Darf ich rein?',

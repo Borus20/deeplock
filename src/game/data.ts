@@ -1,7 +1,7 @@
 import type { Key } from '../i18n/locales/en';
 import { Rng } from './rng';
 
-// ---------------------------------------------------------------- tuning constants
+// tuning constants
 // Everything the How-to-play screen and the server-side anti-cheat need lives here.
 
 /** Base pay for each correct decision, before shift bonuses, combo and speed. */
@@ -26,17 +26,79 @@ export const shiftSeconds = (n: number): number => 75 + Math.min(n, 12) * 4;
 export const DAILY_SECONDS = 150;
 export const ENDLESS_FROM = 11;
 
-// ---------------------------------------------------------------- names (all fictional)
+// names (all fictional)
 export const FIRST = [
-  'Mara', 'Teo', 'Ilse', 'Kofi', 'Yara', 'Bram', 'Noor', 'Sven', 'Aiko', 'Ravi', 'Lena', 'Otto',
-  'Zuri', 'Joel', 'Mika', 'Ines', 'Dax', 'Rhea', 'Tomas', 'Esme', 'Kai', 'Wren', 'Nils', 'Hana',
-  'Pavel', 'Lior', 'Saga', 'Iker', 'Femi', 'Juno', 'Arlo', 'Tess', 'Emre', 'Lumi', 'Cyrus', 'Vera',
+  'Mara',
+  'Teo',
+  'Ilse',
+  'Kofi',
+  'Yara',
+  'Bram',
+  'Noor',
+  'Sven',
+  'Aiko',
+  'Ravi',
+  'Lena',
+  'Otto',
+  'Zuri',
+  'Joel',
+  'Mika',
+  'Ines',
+  'Dax',
+  'Rhea',
+  'Tomas',
+  'Esme',
+  'Kai',
+  'Wren',
+  'Nils',
+  'Hana',
+  'Pavel',
+  'Lior',
+  'Saga',
+  'Iker',
+  'Femi',
+  'Juno',
+  'Arlo',
+  'Tess',
+  'Emre',
+  'Lumi',
+  'Cyrus',
+  'Vera',
 ];
+
 export const LAST = [
-  'Lind', 'Okoro', 'Varga', 'Halden', 'Moreno', 'Kessler', 'Abara', 'Strand', 'Ruiz', 'Takeda',
-  'Brandt', 'Novak', 'Quill', 'Mendez', 'Falk', 'Osei', 'Larkin', 'Petrov', 'Sato', 'Wilde',
-  'Castell', 'Hartmann', 'Ibsen', 'Drago', 'Rosen', 'Kahale', 'Marsh', 'Tovar', 'Ekberg', 'Ndiaye',
+  'Lind',
+  'Okoro',
+  'Varga',
+  'Halden',
+  'Moreno',
+  'Kessler',
+  'Abara',
+  'Strand',
+  'Ruiz',
+  'Takeda',
+  'Brandt',
+  'Novak',
+  'Quill',
+  'Mendez',
+  'Falk',
+  'Osei',
+  'Larkin',
+  'Petrov',
+  'Sato',
+  'Wilde',
+  'Castell',
+  'Hartmann',
+  'Ibsen',
+  'Drago',
+  'Rosen',
+  'Kahale',
+  'Marsh',
+  'Tovar',
+  'Ekberg',
+  'Ndiaye',
 ];
+
 /** Mini-sub call signs: two letters + two digits. */
 export const SUB_LETTERS = ['KR', 'MV', 'TL', 'NX', 'OB', 'SH', 'VR', 'DK', 'AL', 'PE', 'GR', 'HU'];
 
@@ -45,39 +107,133 @@ export const ROLES: Role[] = ['engineer', 'biologist', 'medic', 'pilot', 'cook',
 
 /** Cargo seen on the X-ray. Some items get banned, one more every two shifts. */
 export type Item =
-  | 'wrench' | 'torch' | 'tin' | 'book' | 'camera' | 'radio' | 'gloves' | 'thermos' | 'sample'
-  | 'eggs' | 'coral' | 'spores' | 'flare' | 'idol';
-export const SAFE_ITEMS: Item[] = ['wrench', 'torch', 'tin', 'book', 'camera', 'radio', 'gloves', 'thermos', 'sample'];
+  | 'wrench'
+  | 'torch'
+  | 'tin'
+  | 'book'
+  | 'camera'
+  | 'radio'
+  | 'gloves'
+  | 'thermos'
+  | 'sample'
+  | 'eggs'
+  | 'coral'
+  | 'spores'
+  | 'flare'
+  | 'idol';
+
+export const SAFE_ITEMS: Item[] = [
+  'wrench',
+  'torch',
+  'tin',
+  'book',
+  'camera',
+  'radio',
+  'gloves',
+  'thermos',
+  'sample',
+];
+
 export const BANNABLE: Item[] = ['eggs', 'coral', 'spores', 'flare', 'idol'];
+
 export const ITEM_ICON: Record<Item, string> = {
-  wrench: '🔧', torch: '🔦', tin: '🥫', book: '📕', camera: '📷', radio: '📻', gloves: '🧤', thermos: '🧴',
-  sample: '🧪', eggs: '🥚', coral: '🪸', spores: '🍄', flare: '🧨', idol: '🗿',
+  wrench: '🔧',
+  torch: '🔦',
+  tin: '🥫',
+  book: '📕',
+  camera: '📷',
+  radio: '📻',
+  gloves: '🧤',
+  thermos: '🧴',
+  sample: '🧪',
+  eggs: '🥚',
+  coral: '🪸',
+  spores: '🍄',
+  flare: '🧨',
+  idol: '🗿',
 };
+
 export const ITEM_NAME: Record<Item, Key> = {
-  wrench: 'it_wrench', torch: 'it_torch', tin: 'it_tin', book: 'it_book', camera: 'it_camera', radio: 'it_radio',
-  gloves: 'it_gloves', thermos: 'it_thermos', sample: 'it_sample', eggs: 'it_eggs', coral: 'it_coral',
-  spores: 'it_spores', flare: 'it_flare', idol: 'it_idol',
+  wrench: 'it_wrench',
+  torch: 'it_torch',
+  tin: 'it_tin',
+  book: 'it_book',
+  camera: 'it_camera',
+  radio: 'it_radio',
+  gloves: 'it_gloves',
+  thermos: 'it_thermos',
+  sample: 'it_sample',
+  eggs: 'it_eggs',
+  coral: 'it_coral',
+  spores: 'it_spores',
+  flare: 'it_flare',
+  idol: 'it_idol',
 };
+
 export const bannedCount = (n: number): number => (n < 5 ? 0 : Math.min(3, 1 + Math.floor((n - 5) / 2)));
 
-// ---------------------------------------------------------------- rules, tells, events
+// rules, tells, events
 export type Rule = 'manifest' | 'sub' | 'deco' | 'cargo';
 export type Tell = 'sonar' | 'eyes' | 'twin' | 'bubbles' | 'thermal' | 'pulse';
 export type Mutator = 'surge' | 'blackout' | 'leviathan' | 'silt';
 
-export const RULE_TEXT: Record<Rule, Key> = { manifest: 'r_manifest', sub: 'r_sub', deco: 'r_deco', cargo: 'r_cargo' };
+export const RULE_TEXT: Record<Rule, Key> = {
+  manifest: 'r_manifest',
+  sub: 'r_sub',
+  deco: 'r_deco',
+  cargo: 'r_cargo',
+};
+
 /** Where the player checks each rule: shown in the rules tab, the shift intro and after a mistake. */
-export const RULE_HINT: Record<Rule, Key> = { manifest: 'h_manifest', sub: 'h_sub', deco: 'h_deco', cargo: 'h_cargo' };
+export const RULE_HINT: Record<Rule, Key> = {
+  manifest: 'h_manifest',
+  sub: 'h_sub',
+  deco: 'h_deco',
+  cargo: 'h_cargo',
+};
+
 export const RULE_ICON: Record<Rule, string> = { manifest: '📋', sub: '🔢', deco: '⏱', cargo: '🩻' };
+
 export const TELL_TEXT: Record<Tell, Key> = {
-  sonar: 't_sonar', eyes: 't_eyes', twin: 't_twin', bubbles: 't_bubbles', thermal: 't_thermal', pulse: 't_pulse',
+  sonar: 't_sonar',
+  eyes: 't_eyes',
+  twin: 't_twin',
+  bubbles: 't_bubbles',
+  thermal: 't_thermal',
+  pulse: 't_pulse',
 };
+
 export const TELL_HINT: Record<Tell, Key> = {
-  sonar: 'th_sonar', eyes: 'th_eyes', twin: 'th_twin', bubbles: 'th_bubbles', thermal: 'th_thermal', pulse: 'th_pulse',
+  sonar: 'th_sonar',
+  eyes: 'th_eyes',
+  twin: 'th_twin',
+  bubbles: 'th_bubbles',
+  thermal: 'th_thermal',
+  pulse: 'th_pulse',
 };
-export const TELL_ICON: Record<Tell, string> = { sonar: '📡', eyes: '👁', twin: '👥', bubbles: '🫧', thermal: '🌡', pulse: '💓' };
-export const MUTATOR_TEXT: Record<Mutator, Key> = { surge: 'mut_surge', blackout: 'mut_blackout', leviathan: 'mut_leviathan', silt: 'mut_silt' };
-export const MUTATOR_ICON: Record<Mutator, string> = { surge: '🌀', blackout: '🌑', leviathan: '🐋', silt: '🌫' };
+
+export const TELL_ICON: Record<Tell, string> = {
+  sonar: '📡',
+  eyes: '👁',
+  twin: '👥',
+  bubbles: '🫧',
+  thermal: '🌡',
+  pulse: '💓',
+};
+
+export const MUTATOR_TEXT: Record<Mutator, Key> = {
+  surge: 'mut_surge',
+  blackout: 'mut_blackout',
+  leviathan: 'mut_leviathan',
+  silt: 'mut_silt',
+};
+
+export const MUTATOR_ICON: Record<Mutator, string> = {
+  surge: '🌀',
+  blackout: '🌑',
+  leviathan: '🐋',
+  silt: '🌫',
+};
 
 /** What unlocks on which shift. From shift 11 the game is endless and only gets harder. */
 export const UNLOCKS: { shift: number; rule?: Rule; tell?: Tell; memo: Key }[] = [
@@ -94,16 +250,19 @@ export const UNLOCKS: { shift: number; rule?: Rule; tell?: Tell; memo: Key }[] =
   { shift: ENDLESS_FROM, memo: 'm_endless' },
 ];
 
-// ---------------------------------------------------------------- shop
+// shop
 export type Boost = 'radio' | 'plush' | 'buoy' | 'seal';
+
 export const SHOP: { id: Boost; icon: string; price: number; name: Key; desc: Key }[] = [
   { id: 'radio', icon: '📻', price: 60, name: 'sh_radio', desc: 'sh_radio_d' },
   { id: 'buoy', icon: '📡', price: 90, name: 'sh_buoy', desc: 'sh_buoy_d' },
   { id: 'plush', icon: '🐟', price: 120, name: 'sh_plush', desc: 'sh_plush_d' },
   { id: 'seal', icon: '🛟', price: 220, name: 'sh_seal', desc: 'sh_seal_d' },
 ];
+
 /** Prices rise a little every shift so the shop stays a choice. */
-export const shopPrice = (base: number, shift: number): number => Math.round((base * (1 + Math.max(0, shift - 1) * 0.12)) / 5) * 5;
+export const shopPrice = (base: number, shift: number): number =>
+  Math.round((base * (1 + Math.max(0, shift - 1) * 0.12)) / 5) * 5;
 export const RADIO_PATIENCE = 1.3;
 export const PLUSH_PAY = 1.3;
 export const SURGE_PAY = 2;
@@ -114,6 +273,7 @@ export interface Boosts {
   plush: boolean;
   buoy: boolean;
 }
+
 export const noBoosts = (): Boosts => ({ radio: false, plush: false, buoy: false });
 
 export interface ShiftConfig {
@@ -158,7 +318,8 @@ export function shiftConfig(shift: number, rng: Rng, boosts: Boosts, bannedOrder
   let payMul = 1;
 
   let mutator: Mutator | null = null;
-  if (shift >= ENDLESS_FROM && rng.chance(0.65)) mutator = rng.pick<Mutator>(['surge', 'blackout', 'leviathan', 'silt']);
+  if (shift >= ENDLESS_FROM && rng.chance(0.65))
+    mutator = rng.pick<Mutator>(['surge', 'blackout', 'leviathan', 'silt']);
   if (mutator === 'surge') {
     seconds *= SURGE_TIME;
     payMul *= SURGE_PAY;
@@ -203,4 +364,9 @@ export function dailyConfig(rng: Rng, bannedOrder: Item[]): ShiftConfig {
 }
 
 /** Most money one diver can possibly bring: golden admit, surge, plush, max combo, instant answer. */
-export const MAX_PER_VISITOR = Math.max(PAY.admit * (1 + GOLDEN_TIP), PAY.deny, PAY.purge) * SURGE_PAY * PLUSH_PAY * COMBO.max * (1 + SPEED_BONUS);
+export const MAX_PER_VISITOR =
+  Math.max(PAY.admit * (1 + GOLDEN_TIP), PAY.deny, PAY.purge) *
+  SURGE_PAY *
+  PLUSH_PAY *
+  COMBO.max *
+  (1 + SPEED_BONUS);

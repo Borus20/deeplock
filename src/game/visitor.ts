@@ -1,7 +1,22 @@
 import type { Key } from '../i18n/locales/en';
 import {
-  BANNABLE, DECO_DIV, FIRST, ITEM_NAME, LAST, PAY, PULSE_MIN, RULE_HINT, ROLES, SAFE_ITEMS, SUB_LETTERS, TELL_HINT,
-  type Item, type Role, type Rule, type ShiftConfig, type Tell,
+  BANNABLE,
+  DECO_DIV,
+  FIRST,
+  ITEM_NAME,
+  LAST,
+  PAY,
+  PULSE_MIN,
+  RULE_HINT,
+  ROLES,
+  SAFE_ITEMS,
+  SUB_LETTERS,
+  TELL_HINT,
+  type Item,
+  type Role,
+  type Rule,
+  type ShiftConfig,
+  type Tell,
 } from './data';
 import { Rng } from './rng';
 
@@ -68,8 +83,29 @@ const DRIFT_LINES: Key[] = ['l_d1', 'l_d2', 'l_d3', 'l_d4', 'l_d5', 'l_d6'];
 const GOLD_LINES: Key[] = ['l_g1', 'l_g2'];
 
 const SIMILAR: Record<string, string> = {
-  a: 'e', e: 'a', i: 'y', y: 'i', o: 'u', u: 'o', n: 'm', m: 'n', k: 'c', c: 'k', s: 'z', z: 's',
-  v: 'w', w: 'v', r: 'l', l: 'r', t: 'd', d: 't', b: 'p', p: 'b', g: 'q', f: 'v', h: 'n',
+  a: 'e',
+  e: 'a',
+  i: 'y',
+  y: 'i',
+  o: 'u',
+  u: 'o',
+  n: 'm',
+  m: 'n',
+  k: 'c',
+  c: 'k',
+  s: 'z',
+  z: 's',
+  v: 'w',
+  w: 'v',
+  r: 'l',
+  l: 'r',
+  t: 'd',
+  d: 't',
+  b: 'p',
+  p: 'b',
+  g: 'q',
+  f: 'v',
+  h: 'n',
 };
 
 /** Change one letter for a similar-looking one: "Lind" -> "Lynd". */
@@ -130,7 +166,9 @@ export function makeManifest(size: number, rng: Rng): ManifestEntry[] {
     subs.add(sub);
     out.push({ name, sub });
   }
-  return out.sort((a, b) => a.name.split(' ')[1].localeCompare(b.name.split(' ')[1]) || a.name.localeCompare(b.name));
+  return out.sort(
+    (a, b) => a.name.split(' ')[1].localeCompare(b.name.split(' ')[1]) || a.name.localeCompare(b.name),
+  );
 }
 
 function validDeco(depth: number, rng: Rng): number {
@@ -223,7 +261,9 @@ export function makeVisitor(cfg: ShiftConfig, st: GenState, rng: Rng): Visitor {
       for (let tries = 0; tries < 30; tries++) {
         const [f, l] = entry.name.split(' ');
         name = subtle
-          ? rng.chance(0.5) ? `${f} ${nearMiss(l, rng)}` : `${nearMiss(f, rng)} ${l}`
+          ? rng.chance(0.5)
+            ? `${f} ${nearMiss(l, rng)}`
+            : `${nearMiss(f, rng)} ${l}`
           : `${rng.pick(FIRST)} ${rng.pick(LAST)}`;
         if (!taken.has(name)) break;
       }
@@ -271,7 +311,12 @@ export function truth(v: Visitor): 'admit' | 'deny' | 'purge' {
   return v.drift ? 'purge' : v.flaw ? 'deny' : 'admit';
 }
 
-const FLAW_MSG: Record<Rule, Key> = { manifest: 'e_manifest', sub: 'e_sub', deco: 'e_deco', cargo: 'e_cargo' };
+const FLAW_MSG: Record<Rule, Key> = {
+  manifest: 'e_manifest',
+  sub: 'e_sub',
+  deco: 'e_deco',
+  cargo: 'e_cargo',
+};
 
 function flawParams(v: Visitor): Record<string, string | number> {
   const banned = v.cargo.find((i) => BANNABLE.includes(i));
@@ -293,22 +338,41 @@ export function judge(v: Visitor, a: Action): Verdict {
   if (v.drift) {
     const why = TELL_HINT[v.tell!];
     switch (a) {
-      case 'purge': return { ...v0, ok: true, msg: 'ok_purge', why: null, base: PAY.purge, emoji: '🌊' };
-      case 'deny': return { ...v0, returns: true, msg: 'e_deny_drift', why, emoji: '🫧' };
-      case 'admit': return { ...v0, strike: true, scare: true, msg: 'e_admit_drift', why, emoji: '👁' };
-      case 'timeout': return { ...v0, strike: true, scare: true, msg: 'e_timeout_drift', why, emoji: '👁' };
+      case 'purge':
+        return { ...v0, ok: true, msg: 'ok_purge', why: null, base: PAY.purge, emoji: '🌊' };
+      case 'deny':
+        return { ...v0, returns: true, msg: 'e_deny_drift', why, emoji: '🫧' };
+      case 'admit':
+        return { ...v0, strike: true, scare: true, msg: 'e_admit_drift', why, emoji: '👁' };
+      case 'timeout':
+        return { ...v0, strike: true, scare: true, msg: 'e_timeout_drift', why, emoji: '👁' };
     }
   }
   const flawWhy = v.flaw ? RULE_HINT[v.flaw] : null;
   switch (a) {
-    case 'purge': return { ...v0, strike: true, msg: 'e_purge_human', why: v.flaw ? 'w_purge_flaw' : 'w_purge_ok', emoji: '💀' };
-    case 'timeout': return { ...v0, msg: 'e_timeout', why: v.flaw ? flawWhy : 'w_all_ok', emoji: '⏳' };
+    case 'purge':
+      return {
+        ...v0,
+        strike: true,
+        msg: 'e_purge_human',
+        why: v.flaw ? 'w_purge_flaw' : 'w_purge_ok',
+        emoji: '💀',
+      };
+    case 'timeout':
+      return { ...v0, msg: 'e_timeout', why: v.flaw ? flawWhy : 'w_all_ok', emoji: '⏳' };
     case 'deny':
       return v.flaw
         ? { ...v0, ok: true, msg: 'ok_deny', why: null, base: PAY.deny, emoji: '🚫' }
         : { ...v0, strike: true, msg: 'e_deny_ok', why: 'w_all_ok', emoji: '❌' };
     case 'admit':
       if (v.flaw) return { ...v0, strike: true, msg: FLAW_MSG[v.flaw], why: flawWhy, emoji: '❌' };
-      return { ...v0, ok: true, msg: v.golden ? 'ok_golden' : 'ok_admit', why: null, base: PAY.admit, emoji: v.golden ? '⭐' : '✅' };
+      return {
+        ...v0,
+        ok: true,
+        msg: v.golden ? 'ok_golden' : 'ok_admit',
+        why: null,
+        base: PAY.admit,
+        emoji: v.golden ? '⭐' : '✅',
+      };
   }
 }

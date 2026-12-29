@@ -3,20 +3,47 @@ import { sfx } from './audio';
 import { World } from './scene/world';
 import { Run, Shift, comboMul, dailyNumber, type Outcome } from './game/session';
 import {
-  ENDLESS_FROM, ITEM_ICON, ITEM_NAME, MAX_SEALS, MUTATOR_ICON, MUTATOR_TEXT, RULE_HINT, RULE_ICON, RULE_TEXT, SHOP,
-  TELL_HINT, TELL_ICON, TELL_TEXT, UNLOCKS, DECO_DIV, PULSE_MIN, shopPrice, type Tell,
-  FIRST, LAST, GOLDEN_TIP,
+  ENDLESS_FROM,
+  ITEM_ICON,
+  ITEM_NAME,
+  MAX_SEALS,
+  MUTATOR_ICON,
+  MUTATOR_TEXT,
+  RULE_HINT,
+  RULE_ICON,
+  RULE_TEXT,
+  SHOP,
+  TELL_HINT,
+  TELL_ICON,
+  TELL_TEXT,
+  UNLOCKS,
+  DECO_DIV,
+  PULSE_MIN,
+  shopPrice,
+  type Tell,
+  FIRST,
+  LAST,
+  GOLDEN_TIP,
 } from './game/data';
 import { randomLook, type Action, type Visitor } from './game/visitor';
 import { Rng, hashString } from './game/rng';
 import { fmtNum, t, type Key } from './i18n';
 import { save, persist, recordDaily, recordRun, type RunStats } from './save';
 import { $, $$, L, cr, esc, countUp, confetti, floatText, h } from './ui/dom';
-import { beginRun, checkpoint, cleanName, fetchTop, flushPending, online, rankFor, submitScore } from './net/leaderboard';
+import {
+  beginRun,
+  checkpoint,
+  cleanName,
+  fetchTop,
+  flushPending,
+  online,
+  rankFor,
+  submitScore,
+} from './net/leaderboard';
 import { PLAY_URL, isOfficialHost } from './config';
 import { applyLanguage, openBoard, openHowto, openSettings, closeModal, modalOpen } from './ui/screens';
 
-// ---------------------------------------------------------------- setup
+// setup
 applyLanguage(save.lang);
 sfx.soundOn = save.sound;
 sfx.musicOn = save.music;
@@ -47,10 +74,15 @@ const devSpeed = DEV ? Number(params.get('speed')) || 1 : 1;
 if (DEV) (window as unknown as { world: World }).world = world;
 
 function freshStats(): RunStats {
-  return { decisions: 0, rt: [], untrusted: 0, webdriver: Boolean((navigator as Navigator & { webdriver?: boolean }).webdriver) };
+  return {
+    decisions: 0,
+    rt: [],
+    untrusted: 0,
+    webdriver: Boolean((navigator as Navigator & { webdriver?: boolean }).webdriver),
+  };
 }
 
-// ---------------------------------------------------------------- HUD
+// HUD
 const hud = h(`<div id="hud" class="hud" hidden>
   <header class="topbar">
     <div class="tb-shift glass">
@@ -154,11 +186,15 @@ function renderStatus(): void {
   const combo = $('#h-combo');
   combo.querySelector('b')!.textContent = `×${mul}`;
   const into = run.combo % 3;
-  (combo.querySelector('.combo-bar i') as HTMLElement).style.width = mul >= 4 ? '100%' : `${(into / 3) * 100}%`;
+  (combo.querySelector('.combo-bar i') as HTMLElement).style.width =
+    mul >= 4 ? '100%' : `${(into / 3) * 100}%`;
   combo.classList.toggle('hot', mul >= 2);
   combo.classList.toggle('max', mul >= 4);
   const seals = $('#h-seals');
-  seals.innerHTML = Array.from({ length: MAX_SEALS }, (_, i) => `<i class="seal ${i < run!.seals ? 'ok' : 'broken'}"></i>`).join('');
+  seals.innerHTML = Array.from(
+    { length: MAX_SEALS },
+    (_, i) => `<i class="seal ${i < run!.seals ? 'ok' : 'broken'}"></i>`,
+  ).join('');
   renderRecord();
 }
 
@@ -218,7 +254,10 @@ function renderTag(v: Visitor | null): void {
   tag.classList.add('in');
   const banned = new Set(shift.cfg.banned);
   $('#cargo').innerHTML = `<div class="card-h">${L('f_cargo')}</div><div class="xray">${v.cargo
-    .map((i) => `<div class="item ${banned.has(i) ? 'is-banned' : ''}"><span class="ico">${ITEM_ICON[i]}</span><span class="nm">${L(ITEM_NAME[i])}</span></div>`)
+    .map(
+      (i) =>
+        `<div class="item ${banned.has(i) ? 'is-banned' : ''}"><span class="ico">${ITEM_ICON[i]}</span><span class="nm">${L(ITEM_NAME[i])}</span></div>`,
+    )
     .join('')}<i class="scanline"></i></div>`;
 }
 
@@ -245,7 +284,10 @@ function renderRules(): void {
   if (!shift) return;
   const c = shift.cfg;
   const rules = [...c.rules]
-    .map((r) => `<li><span class="ri">${RULE_ICON[r]}</span><div><b>${L(RULE_TEXT[r], { div: DECO_DIV })}</b><small>${L(RULE_HINT[r], { div: DECO_DIV })}</small></div></li>`)
+    .map(
+      (r) =>
+        `<li><span class="ri">${RULE_ICON[r]}</span><div><b>${L(RULE_TEXT[r], { div: DECO_DIV })}</b><small>${L(RULE_HINT[r], { div: DECO_DIV })}</small></div></li>`,
+    )
     .join('');
   const banned = c.banned.length
     ? `<div class="banned"><h4>${L('banned')}</h4><div class="chips">${c.banned.map((i) => `<span class="chip bad">${ITEM_ICON[i]} ${L(ITEM_NAME[i])}</span>`).join('')}</div></div>`
@@ -253,7 +295,9 @@ function renderRules(): void {
   const tells = c.tells.length
     ? `<h4>${L('signs')}</h4><ul class="rules">${c.tells.map((x) => `<li><span class="ri">${TELL_ICON[x]}</span><div><b>${L(TELL_TEXT[x], { min: PULSE_MIN })}</b></div></li>`).join('')}</ul>`
     : '';
-  const ev = c.mutator ? `<div class="event-chip">${MUTATOR_ICON[c.mutator]} ${L(MUTATOR_TEXT[c.mutator])}</div>` : '';
+  const ev = c.mutator
+    ? `<div class="event-chip">${MUTATOR_ICON[c.mutator]} ${L(MUTATOR_TEXT[c.mutator])}</div>`
+    : '';
   $('#tb-rules').innerHTML = `${ev}<ul class="rules">${rules}</ul>${banned}${tells}`;
 }
 
@@ -266,7 +310,11 @@ function setupToolsFor(sh: Shift): void {
   $('#a-purge').hidden = !tells.size;
   $('#pulse').hidden = !tells.has('pulse');
   $('#cargo').hidden = !sh.cfg.rules.has('cargo');
-  for (const [id, tell] of [['#t-sonar', 'sonar'], ['#t-lamp', 'eyes'], ['#t-thermal', 'thermal']] as const) {
+  for (const [id, tell] of [
+    ['#t-sonar', 'sonar'],
+    ['#t-lamp', 'eyes'],
+    ['#t-thermal', 'thermal'],
+  ] as const) {
     $(id).classList.toggle('new', sh.cfg.newTell === tell);
   }
   $('#a-purge').classList.toggle('new', sh.cfg.newTell === 'sonar');
@@ -288,9 +336,10 @@ function setActionsEnabled(on: boolean): void {
   hud.classList.toggle('cycling', !on);
 }
 
-// ---------------------------------------------------------------- ECG
+// ECG
 const ecg = $<HTMLCanvasElement>('#ecg');
 const ecgCtx = ecg.getContext('2d')!;
+
 function drawEcg(now: number): void {
   if ($('#pulse').hidden) return;
   const v = shift?.visitor;
@@ -335,7 +384,7 @@ function drawEcg(now: number): void {
   ecgCtx.shadowBlur = 0;
 }
 
-// ---------------------------------------------------------------- flow
+// flow
 function showTitle(): void {
   state = 'title';
   run = null;
@@ -404,7 +453,8 @@ function startRun(mode: 'endless' | 'daily'): void {
   sfx.unlock();
   sfx.startAmbience();
   sfx.click();
-  const seed = mode === 'daily' ? hashString(`deeplock-daily-${dailyNumber()}`) : (Math.random() * 2 ** 32) >>> 0;
+  const seed =
+    mode === 'daily' ? hashString(`deeplock-daily-${dailyNumber()}`) : (Math.random() * 2 ** 32) >>> 0;
   run = new Run(mode, seed);
   stats = freshStats();
   bestAtStart = save.bestScore;
@@ -419,7 +469,11 @@ function nextShift(): void {
   if (!run) return;
   shift = run.startShift();
   const c = shift.cfg;
-  world.setEvents({ blackout: c.mutator === 'blackout', silt: c.mutator === 'silt', leviathan: c.mutator === 'leviathan' });
+  world.setEvents({
+    blackout: c.mutator === 'blackout',
+    silt: c.mutator === 'silt',
+    leviathan: c.mutator === 'leviathan',
+  });
   world.setCamera('wide');
   tutorial = !save.tutorialDone && run.mode === 'endless' && c.shift === 1 ? 1 : 0;
   showIntro();
@@ -432,9 +486,19 @@ function showIntro(): void {
   const c = shift.cfg;
   const daily = run.mode === 'daily';
   const reveal = c.newRule
-    ? { kind: L('new_rule'), icon: RULE_ICON[c.newRule], text: L(RULE_TEXT[c.newRule], { div: DECO_DIV }), hint: L(RULE_HINT[c.newRule], { div: DECO_DIV }) }
+    ? {
+        kind: L('new_rule'),
+        icon: RULE_ICON[c.newRule],
+        text: L(RULE_TEXT[c.newRule], { div: DECO_DIV }),
+        hint: L(RULE_HINT[c.newRule], { div: DECO_DIV }),
+      }
     : c.newTell
-      ? { kind: L('new_tell'), icon: TELL_ICON[c.newTell], text: L(TELL_TEXT[c.newTell], { min: PULSE_MIN }), hint: L(TELL_HINT[c.newTell], { name: `${FIRST[0]} ${LAST[0]}`, pulse: 20, min: PULSE_MIN }) }
+      ? {
+          kind: L('new_tell'),
+          icon: TELL_ICON[c.newTell],
+          text: L(TELL_TEXT[c.newTell], { min: PULSE_MIN }),
+          hint: L(TELL_HINT[c.newTell], { name: `${FIRST[0]} ${LAST[0]}`, pulse: 20, min: PULSE_MIN }),
+        }
       : null;
   const checks = [
     ...[...c.rules].map((r) => `<li>${RULE_ICON[r]} ${L(RULE_TEXT[r], { div: DECO_DIV })}</li>`),
@@ -460,6 +524,7 @@ function showIntro(): void {
 function typewriter(el: HTMLElement, text: string): void {
   let i = 0;
   const chars = [...text];
+
   const step = (): void => {
     if (!el.isConnected) return;
     i = Math.min(chars.length, i + 2);
@@ -467,6 +532,7 @@ function typewriter(el: HTMLElement, text: string): void {
     if (i % 6 === 0) sfx.tick();
     if (i < chars.length) setTimeout(step, 16);
   };
+
   step();
 }
 
@@ -486,7 +552,8 @@ function beginShift(): void {
   renderRules();
   renderStatus();
   setActionsEnabled(false);
-  $('#h-shift').textContent = run.mode === 'daily' ? t('daily', { n: dailyNumber() }) : t('shift', { n: shift.cfg.shift });
+  $('#h-shift').textContent =
+    run.mode === 'daily' ? t('daily', { n: dailyNumber() }) : t('shift', { n: shift.cfg.shift });
   setTab('manifest');
   if (tutorial === 1) coach(t('tut_1'), '#p-right');
 }
@@ -506,7 +573,11 @@ function endCoach(): void {
 
 function onArrive(v: Visitor): void {
   const c = shift!.cfg;
-  world.spawn(v.look, { cold: v.drift && v.tell === 'thermal', eyes: v.drift && v.tell === 'eyes', sinks: v.drift && v.tell === 'bubbles' });
+  world.spawn(v.look, {
+    cold: v.drift && v.tell === 'thermal',
+    eyes: v.drift && v.tell === 'eyes',
+    sinks: v.drift && v.tell === 'bubbles',
+  });
   sfx.hatch();
   setTimeout(() => sfx.flood(), 150);
   renderTag(v);
@@ -518,7 +589,12 @@ function onArrive(v: Visitor): void {
   }
   $('#speech').hidden = true;
   world.setCamera('inspect');
-  if (document.body.dataset.m !== 'tag' && matchMedia('(max-width: 820px) and (orientation: portrait)').matches && c.shift > 1) setMobileTab('tag');
+  if (
+    document.body.dataset.m !== 'tag' &&
+    matchMedia('(max-width: 820px) and (orientation: portrait)').matches &&
+    c.shift > 1
+  )
+    setMobileTab('tag');
 }
 
 function onReady(): void {
@@ -552,12 +628,15 @@ function doSonar(auto = false, ev?: Event): void {
   read.textContent = t('pinging');
   const id = v.id;
   for (let i = 0; i < echoes; i++) {
-    setTimeout(() => {
-      sfx.echoBack(0);
-      if (shift?.visitor?.id !== id) return;
-      read.textContent = t('echoes', { n: i + 1 });
-      read.classList.toggle('double', i === 1);
-    }, 600 + i * 500);
+    setTimeout(
+      () => {
+        sfx.echoBack(0);
+        if (shift?.visitor?.id !== id) return;
+        read.textContent = t('echoes', { n: i + 1 });
+        read.classList.toggle('double', i === 1);
+      },
+      600 + i * 500,
+    );
   }
   setTimeout(() => (pinging = false), 700 + echoes * 500);
   if (!auto) {
@@ -657,7 +736,12 @@ function afterDecision(v: Visitor, action: Action, out: Outcome, mulBefore: numb
       document.body.classList.add('hurt');
     } else if (mulBefore > 1) sfx.deny();
     const why = vd.why ? t(vd.why, translateParams(vd.whyParams ?? {})) : null;
-    showVerdict(false, t(vd.msg, translateParams(vd.whyParams ?? {})), why, v.drift ? (v.tell ? TELL_ICON[v.tell] : '') : '');
+    showVerdict(
+      false,
+      t(vd.msg, translateParams(vd.whyParams ?? {})),
+      why,
+      v.drift ? (v.tell ? TELL_ICON[v.tell] : '') : '',
+    );
   }
 
   renderStatus();
@@ -684,11 +768,18 @@ function afterDecision(v: Visitor, action: Action, out: Outcome, mulBefore: numb
 
 function translateParams(p: Record<string, string | number>): Record<string, string | number> {
   const out: Record<string, string | number> = {};
-  for (const [k, v] of Object.entries(p)) out[k] = typeof v === 'string' && v.startsWith('it_') ? t(v as Key) : typeof v === 'number' && k !== 'need' && k !== 'deco' && k !== 'pulse' && k !== 'min' ? fmtNum(v) : v;
+  for (const [k, v] of Object.entries(p))
+    out[k] =
+      typeof v === 'string' && v.startsWith('it_')
+        ? t(v as Key)
+        : typeof v === 'number' && k !== 'need' && k !== 'deco' && k !== 'pulse' && k !== 'min'
+          ? fmtNum(v)
+          : v;
   return out;
 }
 
 let verdictTimer = 0;
+
 function showVerdict(ok: boolean, msg: string, why: string | null, icon = ''): void {
   const el = $('#verdict');
   el.className = `verdict ${ok ? 'ok' : 'bad'}`;
@@ -701,7 +792,9 @@ function showVerdict(ok: boolean, msg: string, why: string | null, icon = ''): v
 }
 
 function crack(): void {
-  const c = h(`<div class="crack"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M52 46 L30 10 M52 46 L80 4 M52 46 L96 40 M52 46 L88 88 M52 46 L46 98 M52 46 L8 72 M52 46 L2 30 M30 10 L18 2 M80 4 L92 14 M96 40 L100 52 M88 88 L98 80 M8 72 L0 82 M40 30 L28 34 M66 26 L74 34 M70 62 L80 58 M38 62 L30 70" /></svg></div>`);
+  const c = h(
+    `<div class="crack"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M52 46 L30 10 M52 46 L80 4 M52 46 L96 40 M52 46 L88 88 M52 46 L46 98 M52 46 L8 72 M52 46 L2 30 M30 10 L18 2 M80 4 L92 14 M96 40 L100 52 M88 88 L98 80 M8 72 L0 82 M40 30 L28 34 M66 26 L74 34 M70 62 L80 58 M38 62 L30 70" /></svg></div>`,
+  );
   $('#fx').appendChild(c);
   setTimeout(() => c.remove(), 1900);
 }
@@ -752,7 +845,8 @@ function showShop(repaired: boolean, clean: boolean): void {
   if (!run || !shift) return;
   const st = shift.stats;
   const n = shift.cfg.shift;
-  const stat = (k: Key, v: string, cls = ''): string => `<div class="stat ${cls}"><span>${L(k)}</span><b data-v>${v}</b></div>`;
+  const stat = (k: Key, v: string, cls = ''): string =>
+    `<div class="stat ${cls}"><span>${L(k)}</span><b data-v>${v}</b></div>`;
   screen.innerHTML = `
     <div class="shop glass-strong">
       <h2>${L('shift_done', { n })}</h2>
@@ -771,12 +865,14 @@ function showShop(repaired: boolean, clean: boolean): void {
       <button id="b-next" class="btn primary big">${L('next_shift')}<kbd>⏎</kbd></button>
     </div>`;
   countUp($('#earned'), st.earned, 900, (x) => cr(x));
+
   const renderItems = (): void => {
     if (!run) return;
     $('#wallet').textContent = cr(run.cash);
     $('#items').innerHTML = SHOP.map((it) => {
       const price = shopPrice(it.price, n);
-      const owned = it.id === 'seal' ? run!.seals >= MAX_SEALS : run!.boosts[it.id as 'radio' | 'plush' | 'buoy'];
+      const owned =
+        it.id === 'seal' ? run!.seals >= MAX_SEALS : run!.boosts[it.id as 'radio' | 'plush' | 'buoy'];
       const can = !owned && run!.cash >= price;
       const locked = it.id === 'buoy' && n + 1 < 4;
       return `<button class="item-card ${owned ? 'owned' : ''}" data-id="${it.id}" ${can && !locked ? '' : 'disabled'}>
@@ -799,6 +895,7 @@ function showShop(repaired: boolean, clean: boolean): void {
       };
     });
   };
+
   renderItems();
   $('#b-next').onclick = () => (sfx.click(), nextShift());
   hoverSounds(screen);
@@ -870,6 +967,7 @@ function gameOver(): void {
       confetti(innerWidth / 2, innerHeight * 0.35, 120);
     }, 900);
   }
+
   const fillRank = async (): Promise<void> => {
     const rank = await rankFor(r.score);
     if (!rank || !$('#rank').isConnected) return;
@@ -879,6 +977,7 @@ function gameOver(): void {
     if (above) txt += ` · ${t('rank_next', { n: cr(above.score - r.score + 1), r: rank - 1 })}`;
     $('#rank').textContent = txt;
   };
+
   if (canSubmit && save.nick) void submitScore(r.score, r.shift, stats).then(fillRank);
   const nick = $('#nick');
   if (nick) {
@@ -911,7 +1010,8 @@ function finishDaily(): void {
   const num = dailyNumber();
   const prev = save.daily?.num === num ? save.daily.score : 0;
   recordDaily(num, run.score);
-  if (run.score > prev) setTimeout(() => (sfx.record(), confetti(innerWidth / 2, innerHeight * 0.35, 90)), 700);
+  if (run.score > prev)
+    setTimeout(() => (sfx.record(), confetti(innerWidth / 2, innerHeight * 0.35, 90)), 700);
   else sfx.shiftEnd();
   const rows: string[] = [];
   for (let i = 0; i < run.emojis.length; i += 8) rows.push(run.emojis.slice(i, i + 8).join(''));
@@ -935,7 +1035,7 @@ function finishDaily(): void {
   hoverSounds(screen);
 }
 
-// ---------------------------------------------------------------- pause
+// pause
 function setPaused(p: boolean): void {
   if (state !== 'play') return;
   paused = p;
@@ -962,7 +1062,7 @@ function setPaused(p: boolean): void {
   }
 }
 
-// ---------------------------------------------------------------- input
+// input
 $('#a-admit').onclick = (e) => decide('admit', e);
 $('#a-deny').onclick = (e) => decide('deny', e);
 $('#a-purge').onclick = (e) => decide('purge', e);
@@ -1010,6 +1110,7 @@ const unlockAudio = (): void => {
   sfx.startAmbience();
   if (state === 'title') sfx.playMusic('menu');
 };
+
 addEventListener('pointerdown', unlockAudio, { once: true });
 addEventListener('keydown', unlockAudio, { once: true });
 
@@ -1017,8 +1118,9 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden && state === 'play' && !paused) setPaused(true);
 });
 
-// ---------------------------------------------------------------- loop
+// loop
 let last = performance.now();
+
 function frame(now: number): void {
   const dt = Math.min(0.1, (now - last) / 1000) * devSpeed;
   last = now;
@@ -1061,10 +1163,18 @@ function frame(now: number): void {
 
 if (DEV) {
   (window as unknown as { __dl: unknown }).__dl = {
-    get run() { return run; },
-    get shift() { return shift; },
-    get world() { return world; },
-    get state() { return state; },
+    get run() {
+      return run;
+    },
+    get shift() {
+      return shift;
+    },
+    get world() {
+      return world;
+    },
+    get state() {
+      return state;
+    },
     decide: (a: 'admit' | 'deny' | 'purge') => decide(a),
   };
 }

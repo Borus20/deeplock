@@ -218,30 +218,36 @@ export const es: Dict = {
   lb_you: 'tú',
 
   g_goal_t: 'El trabajo',
-  g_goal: 'Llevas la esclusa nocturna de la estación Marrow, a 3400 m bajo el mar. Los buzos llegan de uno en uno. Revisa a cada uno y luego admite, deniega o purga antes de que se quede sin aire. Un turno va de 00:00 a 06:00.',
+  g_goal:
+    'Llevas la esclusa nocturna de la estación Marrow, a 3400 m bajo el mar. Los buzos llegan de uno en uno. Revisa a cada uno y luego admite, deniega o purga antes de que se quede sin aire. Un turno va de 00:00 a 06:00.',
   g_controls_t: 'Controles',
-  g_controls: 'Haz clic o toca los botones. En el móvil cambia el panel inferior entre Placa, Lista, Registro y Reglas.',
+  g_controls:
+    'Haz clic o toca los botones. En el móvil cambia el panel inferior entre Placa, Lista, Registro y Reglas.',
   g_actions_t: 'Decisiones',
   g_admit: 'Admitir: sus papeles cumplen todas las reglas y no hay señal de Abisal.',
   g_deny: 'Denegar: un humano cuyos papeles rompen una regla.',
   g_purge: 'Purgar: inundar la esclusa y expulsar a un Abisal. Nunca a un humano.',
   g_rules_t: 'Comprobaciones',
   g_tells_t: 'Señales de los Abisales',
-  g_tells: 'Un Abisal copia a una persona real a la perfección, así que sus papeles siempre pasan. Cada uno muestra exactamente una señal.',
+  g_tells:
+    'Un Abisal copia a una persona real a la perfección, así que sus papeles siempre pasan. Cada uno muestra exactamente una señal.',
   g_pay_t: 'Pago',
   g_base: 'Pago base',
   g_golden: 'Mensajero de perlas (traje dorado), admitido correctamente: +{x}× de propina.',
   g_combo: 'Combo: cada {step} aciertos seguidos suman ×{bonus}, hasta ×{max}. Cualquier error lo reinicia.',
   g_speed: 'Velocidad: decidir pronto suma hasta un +{pct}%.',
   g_mistakes_t: 'Errores',
-  g_strike: 'Cuestan un sello: admitir papeles malos, denegar papeles buenos, purgar a un humano, dejar entrar a un Abisal.',
-  g_soft: 'Rompen el combo pero no cuestan sello: denegar a un Abisal (vuelve más tarde) y dejar que a un buzo se le acabe el aire.',
+  g_strike:
+    'Cuestan un sello: admitir papeles malos, denegar papeles buenos, purgar a un humano, dejar entrar a un Abisal.',
+  g_soft:
+    'Rompen el combo pero no cuestan sello: denegar a un Abisal (vuelve más tarde) y dejar que a un buzo se le acabe el aire.',
   g_seals: 'Tienes {n} sellos. Si los pierdes todos, se acaba. Un turno sin errores repara uno.',
   g_shop_t: 'Almacén',
   g_events_t: 'Turnos sin fin',
   g_events: 'Desde el turno {n} no hay final, y un turno puede traer un evento:',
   g_daily_t: 'Inmersión diaria',
-  g_daily: 'Un turno largo con todas las reglas, igual para todo el mundo hoy. Comparte tu tarjeta y mantén la racha.',
+  g_daily:
+    'Un turno largo con todas las reglas, igual para todo el mundo hoy. Comparte tu tarjeta y mantén la racha.',
   from_shift: 'turno {n}',
 
   l_h1: 'Viaje largo. ¿Puedo pasar?',

@@ -133,7 +133,8 @@ export const fr: Dict = {
   m_8: 'Ils ne respirent pas. Leurs bulles sont empruntées. Elles coulent.',
   m_9: 'On a installé une caméra thermique. Ils sont aussi froids que l’eau.',
   m_10: 'Le moniteur de pouls est en service. Leur cœur bat à peine. Sous 40, ce n’est pas un cœur.',
-  m_endless: 'C’est tout ce que je sais. À partir d’ici, il n’y a plus que toi, le sas et le noir. Reste vigilant.',
+  m_endless:
+    'C’est tout ce que je sais. À partir d’ici, il n’y a plus que toi, le sas et le noir. Reste vigilant.',
   chief: '— Vos, chef de la station',
 
   new_rule: 'Nouvelle règle',
@@ -218,30 +219,37 @@ export const fr: Dict = {
   lb_you: 'toi',
 
   g_goal_t: 'Le travail',
-  g_goal: 'Tu tiens le sas de nuit de la station Marrow, à 3400 m sous la mer. Les plongeurs arrivent un par un. Contrôle chacun, puis admets, refuse ou purge avant qu’il ne manque d’air. Un service dure de 00:00 à 06:00.',
+  g_goal:
+    'Tu tiens le sas de nuit de la station Marrow, à 3400 m sous la mer. Les plongeurs arrivent un par un. Contrôle chacun, puis admets, refuse ou purge avant qu’il ne manque d’air. Un service dure de 00:00 à 06:00.',
   g_controls_t: 'Commandes',
-  g_controls: 'Clique ou touche les boutons. Sur téléphone, bascule le panneau du bas entre Plaque, Liste, Journal et Règles.',
+  g_controls:
+    'Clique ou touche les boutons. Sur téléphone, bascule le panneau du bas entre Plaque, Liste, Journal et Règles.',
   g_actions_t: 'Décisions',
   g_admit: 'Admettre : les papiers respectent toutes les règles et aucun signe d’Abyssal.',
   g_deny: 'Refuser : un humain dont les papiers enfreignent une règle.',
   g_purge: 'Purger : inonder le sas et chasser un Abyssal. Jamais un humain.',
   g_rules_t: 'Contrôles',
   g_tells_t: 'Signes des Abyssaux',
-  g_tells: 'Un Abyssal copie parfaitement une vraie personne : ses papiers passent toujours. Chacun montre exactement un signe.',
+  g_tells:
+    'Un Abyssal copie parfaitement une vraie personne : ses papiers passent toujours. Chacun montre exactement un signe.',
   g_pay_t: 'Paie',
   g_base: 'Paie de base',
   g_golden: 'Coursier des perles (combinaison dorée), admis correctement : +{x}× de pourboire.',
-  g_combo: 'Combo : chaque série de {step} bonnes décisions ajoute ×{bonus}, jusqu’à ×{max}. La moindre erreur le remet à zéro.',
+  g_combo:
+    'Combo : chaque série de {step} bonnes décisions ajoute ×{bonus}, jusqu’à ×{max}. La moindre erreur le remet à zéro.',
   g_speed: 'Vitesse : décider tôt rapporte jusqu’à +{pct} %.',
   g_mistakes_t: 'Erreurs',
-  g_strike: 'Coûtent un joint : admettre de faux papiers, refuser de bons papiers, purger un humain, laisser entrer un Abyssal.',
-  g_soft: 'Cassent le combo sans coûter de joint : refuser un Abyssal (il revient plus tard) et laisser un plongeur manquer d’air.',
+  g_strike:
+    'Coûtent un joint : admettre de faux papiers, refuser de bons papiers, purger un humain, laisser entrer un Abyssal.',
+  g_soft:
+    'Cassent le combo sans coûter de joint : refuser un Abyssal (il revient plus tard) et laisser un plongeur manquer d’air.',
   g_seals: 'Tu as {n} joints de coque. Tous perdus, la partie s’arrête. Un service sans erreur en répare un.',
   g_shop_t: 'Réserve',
   g_events_t: 'Services sans fin',
   g_events: 'À partir du service {n}, plus de fin, et un service peut apporter un événement :',
   g_daily_t: 'Plongée du jour',
-  g_daily: 'Un long service avec toutes les règles, le même pour tout le monde aujourd’hui. Partage ta carte de résultat et garde ta série.',
+  g_daily:
+    'Un long service avec toutes les règles, le même pour tout le monde aujourd’hui. Partage ta carte de résultat et garde ta série.',
   from_shift: 'service {n}',
 
   l_h1: 'Long trajet. Je peux entrer ?',

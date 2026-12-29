@@ -1,6 +1,6 @@
 /**
  * World leaderboard on top of Supabase's REST API (plain fetch, no SDK).
- * Configure with VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY at build time; see README for the SQL.
+ * Configure with VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY at build time; see docs/server.md.
  * Without them the game silently falls back to the local leaderboard.
  */
 import { isOfficialHost } from '../config';
@@ -40,13 +40,17 @@ export function weekStart(d = new Date()): string {
 }
 
 async function rpc<T>(fn: string, body: unknown): Promise<T> {
-  const r = await fetch(`${URL_}/rest/v1/rpc/${fn}`, { method: 'POST', headers: headers(), body: JSON.stringify(body) });
+  const r = await fetch(`${URL_}/rest/v1/rpc/${fn}`, {
+    method: 'POST',
+    headers: headers(),
+    body: JSON.stringify(body),
+  });
   if (!r.ok) throw new Error(`${fn}: ${r.status}`);
   const text = await r.text();
   return (text ? JSON.parse(text) : null) as T;
 }
 
-// ---- run lifecycle: the server times every run itself, so the browser can't fake how long it played.
+// run lifecycle: the server times every run itself, so the browser can't fake how long it played.
 let runId: string | null = null;
 let runToken = 0;
 
@@ -55,6 +59,7 @@ export function beginRun(): void {
   runId = null;
   if (!online) return;
   const token = ++runToken;
+
   const attempt = async (left: number): Promise<void> => {
     try {
       const id = await rpc<string>('dl_start_run', { p_client: save.clientId });
@@ -63,6 +68,7 @@ export function beginRun(): void {
       if (left > 0 && token === runToken) setTimeout(() => void attempt(left - 1), 5000);
     }
   };
+
   void attempt(3); // at most ~15 s late, so the first shift still measures as a full shift
 }
 
@@ -115,22 +121,42 @@ export async function flushPending(): Promise<void> {
   }
 }
 
-export async function fetchTop(period: Period, country: string | null = null, limit = 50): Promise<Entry[] | null> {
+export async function fetchTop(
+  period: Period,
+  country: string | null = null,
+  limit = 50,
+): Promise<Entry[] | null> {
   if (!online) return null;
   try {
-    const q = new URLSearchParams({ select: 'name,score,shift,client_id,country', order: 'score.desc', limit: String(limit * 3) });
+    const q = new URLSearchParams({
+      select: 'name,score,shift,client_id,country',
+      order: 'score.desc',
+      limit: String(limit * 3),
+    });
     if (period === 'week') q.append('created_at', `gte.${weekStart()}`);
     if (country) q.append('country', `eq.${country}`);
     const r = await fetch(`${URL_}/rest/v1/dl_scores?${q}`, { headers: headers() });
     if (!r.ok) return null;
-    const rows = (await r.json()) as { name: string; score: number; shift: number; client_id: string; country: string | null }[];
+    const rows = (await r.json()) as {
+      name: string;
+      score: number;
+      shift: number;
+      client_id: string;
+      country: string | null;
+    }[];
     // One line per player: their best score.
     const seen = new Set<string>();
     const out: Entry[] = [];
     for (const row of rows) {
       if (seen.has(row.client_id)) continue;
       seen.add(row.client_id);
-      out.push({ name: row.name, score: row.score, shift: row.shift, country: row.country, mine: row.client_id === save.clientId });
+      out.push({
+        name: row.name,
+        score: row.score,
+        shift: row.shift,
+        country: row.country,
+        mine: row.client_id === save.clientId,
+      });
       if (out.length >= limit) break;
     }
     return out;
@@ -162,5 +188,8 @@ export async function rankFor(score: number): Promise<number | null> {
 }
 
 export function cleanName(s: string): string {
-  return s.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 16);
+  return s
+    .replace(/[\u0000-\u001f<>]/g, '')
+    .trim()
+    .slice(0, 16);
 }
